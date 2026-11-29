@@ -24,13 +24,9 @@ const Intro = () => {
       open={!isPhone || expanded}
       onOpenChange={setExpanded}
       className={cn(
-        'group/intro flex max-w-prose flex-col items-center gap-1 text-ink-muted sm:items-start',
+        'group/intro line-stack flex max-w-prose flex-col items-center text-ink-muted sm:items-start',
         // A size down on a phone, so the intro takes fewer lines.
         'text-sm sm:text-base',
-        // From sm, a paragraph's wrapped lines sit closer than the paragraphs
-        // do, so a wrapped line reads as part of the one above; the paragraphs
-        // stay as far apart as before.
-        'sm:gap-2 sm:leading-tight',
         // Evens out a line that wraps, rather than leaving one word on its own.
         'text-balance',
         'sm:[grid-area:intro]'
@@ -55,7 +51,7 @@ const Intro = () => {
             at a phone's width. */}
         <Collapsible.Content
           forceMount
-          className="flex min-h-0 flex-col gap-1 overflow-hidden sm:gap-2">
+          className="line-stack flex min-h-0 flex-col overflow-hidden">
           {INTRO_LINES.slice(PHONE_INTRO_LINES).map((line) => (
             <p key={line}>{line}</p>
           ))}
