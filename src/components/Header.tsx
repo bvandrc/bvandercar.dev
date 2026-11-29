@@ -99,7 +99,7 @@ export const Header = () => (
           'size-10 overflow-hidden rounded-full bg-accent sm:size-38 sm:[grid-area:photo]',
           // Level with the name's capitals, which its box starts at where the
           // browser can trim it; elsewhere, about as far down its line.
-          'sm:mt-2 sm:supports-[text-box:trim-start_cap_alphabetic]:mt-0'
+          'sm:mt-2 sm:supports-[text-box:trim-both_cap_alphabetic]:mt-0'
         )}>
         <img
           src={`${import.meta.env.BASE_URL}portrait.webp`}
@@ -118,9 +118,10 @@ export const Header = () => (
       <h1
         className={cn(
           'text-3xl font-semibold tracking-tight sm:[grid-area:name]',
-          // From sm, its box starts at its capitals' tops, whatever the font,
-          // so the portrait beside it can line up with them.
-          'sm:[text-box:trim-start_cap_alphabetic]'
+          // From sm, its box runs from its capitals' tops to its baseline,
+          // whatever the font, so the portrait beside it lines up with them,
+          // and the intro starts just the row's gap below its letters.
+          'sm:[text-box:trim-both_cap_alphabetic]'
         )}
         data-testid="header-title">
         Blake Vandercar
