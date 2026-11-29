@@ -11,15 +11,6 @@ import { SocialLinks } from './SocialLinks'
 const PHONE_INTRO_LINES = 2
 
 /**
- * An intro paragraph's lines past its first, set in a little from sm, so a
- * wrapped line reads as part of the one above.
- *
- * Only from sm, where the intro is left-aligned; centered, an indent would
- * only push a line off-center.
- */
-const INTRO_LINE_CLASSES = 'sm:pl-3 sm:-indent-3'
-
-/**
  * The intro, a line per paragraph.
  *
  * Below sm, only its first lines show, with a toggle for the rest, so the
@@ -42,9 +33,7 @@ const Intro = () => {
       )}
       data-testid="header-tagline">
       {INTRO_LINES.slice(0, PHONE_INTRO_LINES).map((line) => (
-        <p key={line} className={INTRO_LINE_CLASSES}>
-          {line}
-        </p>
+        <p key={line}>{line}</p>
       ))}
       {/* Collapses by its grid row, which, unlike the height Radix measures,
           animates both ways without unmounting the lines. It's this wrapper
@@ -64,9 +53,7 @@ const Intro = () => {
           forceMount
           className="flex min-h-0 flex-col gap-1 overflow-hidden">
           {INTRO_LINES.slice(PHONE_INTRO_LINES).map((line) => (
-            <p key={line} className={INTRO_LINE_CLASSES}>
-              {line}
-            </p>
+            <p key={line}>{line}</p>
           ))}
         </Collapsible.Content>
       </div>
