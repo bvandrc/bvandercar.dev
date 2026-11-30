@@ -23,8 +23,9 @@ export const Footer = () => {
         'border-t border-border pt-3 text-xs text-ink-muted',
         // One row where it fits, wrapping onto more between its groups on a narrow screen.
         'flex flex-wrap items-center justify-center gap-x-6 gap-y-2',
-        // With the column's own gap, as far below the last section as the sections are apart.
-        'mt-4'
+        // With the column's own gap, which is narrower on a phone, as far below the last section as
+        // the sections are apart.
+        'mt-7 sm:mt-4'
       )}
       data-testid="footer">
       {/* The totals wrap below the links rather than beside the source and build date, so those

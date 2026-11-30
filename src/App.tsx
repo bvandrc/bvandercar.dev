@@ -17,7 +17,11 @@ export const App = () => {
     <TooltipProvider>
       <div
         className={cn(
-          'mx-auto flex min-h-dvh max-w-4xl flex-col gap-6 px-5 pt-6 text-center',
+          'mx-auto flex min-h-dvh max-w-4xl flex-col px-5 pt-6 text-center',
+          // On a phone, the projects as near the contents as the contents are
+          // to the links above them; from sm, as far as the contents are below
+          // the header.
+          'gap-3 sm:gap-6',
           // The same space below the footer's links as between them and its rule.
           'pb-3'
         )}>
