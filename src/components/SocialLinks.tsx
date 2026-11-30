@@ -24,18 +24,6 @@ const labelVariants = cva('', {
   defaultVariants: { labels: 'shown' },
 })
 
-/**
- * The envelope a size up, with heavier lines, so it sits as large and as bold as the logos beside it.
- *
- * Lucide draws it 20×16 inside its square, with lines a little lighter than the logos' solid
- * marks, which fill theirs. Scaling it keeps its layout box, so the row's spacing doesn't move.
- */
-const ENVELOPE_CLASSES = cn(
-  'scale-120',
-  // 2.5 of the icon's 24 units once scaled, as thick at any size.
-  '[&_g]:[stroke-width:2.08]'
-)
-
 type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> &
   VariantProps<typeof labelVariants> & {
     /** The tooltip, naming where the link goes. */
@@ -98,7 +86,14 @@ export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
       labels={labels}
       tooltip="Email Me"
       icon="mail"
-      iconClassName={ENVELOPE_CLASSES}>
+      iconClassName={cn(
+        // A size up, where Lucide draws it 20×16 in its square and the logos
+        // beside it fill theirs; scaling keeps its layout box, so the row's
+        // spacing doesn't move.
+        'scale-120',
+        // Lines 2.5 of its 24 units once scaled, as bold as the logos' marks.
+        '[&_g]:[stroke-width:2.08]'
+      )}>
       Email
     </SocialLink>
   </>
