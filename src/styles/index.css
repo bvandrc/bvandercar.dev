@@ -100,6 +100,19 @@
   }
 }
 
+/*
+ * A flex column of short paragraphs or items, `line-stack`, spaced so a wrapped
+ * line sits closer to the one above than the next item does: tight lines, and
+ * half the text's size between items, whatever that size is.
+ */
+@utility line-stack {
+  /* Through Tailwind's own leading variable too, so a `text-<size>` on the same
+     element, which reads it, can't set its own line height back. */
+  --tw-leading: var(--leading-tight);
+  line-height: var(--leading-tight);
+  row-gap: 0.5em;
+}
+
 /* A glow: `shadow-glow-<blur-px>`, colored by the standard `shadow-<color>` utilities. */
 @utility shadow-glow-* {
   box-shadow: 0 0 calc(--value(number) * 1px)
