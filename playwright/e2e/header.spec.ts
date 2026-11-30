@@ -43,8 +43,12 @@ test.describe('Header intro, from sm up', () => {
 
   test('shows every line, with no toggle', async ({ page }) => {
     await page.goto('/')
+    const lines = page.getByTestId(TAGLINE).locator('p')
 
-    await expect(page.getByTestId(INTRO_MORE)).toBeVisible()
+    await expect(lines).toHaveText(INTRO_LINES)
+    for (const line of await lines.all()) {
+      await expect(line, (await line.textContent()) ?? '').toBeVisible()
+    }
     await expect(page.getByTestId(INTRO_TOGGLE)).toHaveCount(0)
   })
 })
