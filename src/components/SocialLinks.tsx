@@ -1,9 +1,10 @@
 import { buildMailtoHref } from '@bvandrc/react-toolkit'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { cn } from '@/lib/cn'
 import type { UiIconName } from '@/lib/icons'
 import { GITHUB_PROFILE_URL } from '~/github'
-import { Icon } from './primitives/Icon'
+import { Icon, type IconProps } from './primitives/Icon'
 import { Link, type LinkProps } from './primitives/Link'
 import { Tooltip } from './primitives/Tooltip'
 
@@ -34,12 +35,26 @@ const labelVariants = cva('', {
   defaultVariants: { labels: 'shown' },
 })
 
+/**
+ * The envelope a size up, with heavier lines, so it sits as large and as bold as the logos beside it.
+ *
+ * Lucide draws it 20×16 inside its square, with lines a little lighter than the logos' solid
+ * marks, which fill theirs. Scaling it keeps its layout box, so the row's spacing doesn't move.
+ */
+const ENVELOPE_CLASSES = cn(
+  'scale-120',
+  // 2.5 of the icon's 24 units once scaled, as thick at any size.
+  '[&_g]:[stroke-width:2.08]'
+)
+
 type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> &
   VariantProps<typeof socialLinkVariants> & {
     /** The tooltip, naming where the link goes. */
     tooltip: string
     /** The site's logo, shown before the text at its size, in the link's own color. */
     icon: UiIconName
+    /** Adjusts the logo's drawing, as for one that would otherwise look off beside the others. */
+    iconClassName?: IconProps['className']
     children: React.ReactNode
   }
 
@@ -47,13 +62,14 @@ type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> &
 const SocialLink = ({
   tooltip,
   icon,
+  iconClassName,
   labels,
   children,
   ...linkProps
 }: SocialLinkProps) => (
   <Tooltip content={tooltip}>
     <Link {...linkProps} className={socialLinkVariants({ labels })}>
-      <Icon name={icon} />
+      <Icon name={icon} className={iconClassName} />
       <span className={labelVariants({ labels })}>{children}</span>
     </Link>
   </Tooltip>
@@ -91,7 +107,8 @@ export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
       tone={tone}
       labels={labels}
       tooltip="Email Me"
-      icon="mail">
+      icon="mail"
+      iconClassName={ENVELOPE_CLASSES}>
       Email
     </SocialLink>
   </>
