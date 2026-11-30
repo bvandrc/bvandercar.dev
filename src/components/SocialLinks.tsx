@@ -16,21 +16,10 @@ const EMAIL_HREF = buildMailtoHref({
   subject: 'From bvandercar.dev',
 })
 
-const socialLinkVariants = cva('inline-flex items-center gap-2', {
-  variants: {
-    labels: {
-      shown: '',
-      // Its icon alone, at a size that reads, and taps, without the label.
-      hiddenFromSm: 'sm:text-2xl',
-    },
-  },
-  defaultVariants: { labels: 'shown' },
-})
-
 const labelVariants = cva('', {
   variants: {
     // Hidden, the label still names the link to a screen reader.
-    labels: { shown: '', hiddenFromSm: 'sm:sr-only' },
+    labels: { shown: '', hidden: 'sr-only' },
   },
   defaultVariants: { labels: 'shown' },
 })
@@ -48,7 +37,7 @@ const ENVELOPE_CLASSES = cn(
 )
 
 type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> &
-  VariantProps<typeof socialLinkVariants> & {
+  VariantProps<typeof labelVariants> & {
     /** The tooltip, naming where the link goes. */
     tooltip: string
     /** The site's logo, shown before the text at its size, in the link's own color. */
@@ -68,7 +57,7 @@ const SocialLink = ({
   ...linkProps
 }: SocialLinkProps) => (
   <Tooltip content={tooltip}>
-    <Link {...linkProps} className={socialLinkVariants({ labels })}>
+    <Link {...linkProps} className="inline-flex items-center gap-2">
       <Icon name={icon} className={iconClassName} />
       <span className={labelVariants({ labels })}>{children}</span>
     </Link>
@@ -80,7 +69,8 @@ type SocialLinksProps = Pick<SocialLinkProps, 'tone' | 'labels'>
 /**
  * Links to my GitHub and LinkedIn profiles and my email, laid out by the row they're placed in.
  *
- * `labels: 'hiddenFromSm'` shows them from sm as larger icons alone, named by their tooltips.
+ * `labels: 'hidden'` shows their icons alone, named by their tooltips, at the size of the text
+ * around them.
  */
 export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
   <>
