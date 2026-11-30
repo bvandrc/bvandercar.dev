@@ -27,8 +27,8 @@ export const App = () => {
         )}>
         <div
           className={cn(
-            // On a phone, the contents as near the social links as the links
-            // are to the intro, in the header's own gap.
+            // On a phone, the contents as near the header as its own rows are to
+            // each other.
             'flex flex-col gap-3',
             // From sm, where the header ends in its intro, as far below it as
             // the projects' heading is below the contents.
