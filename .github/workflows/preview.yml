@@ -60,8 +60,18 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          # The Worker's token for each project repo's pipelines. Not the
+          # workflow's own, which expires when the job ends; unset, the
+          # Preview shows no pipelines.
+          PIPELINES_TOKEN: ${{ secrets.PROJECT_REPOS_TOKEN }}
+          SECRETS_FILE: ${{ runner.temp }}/worker-secrets.json
         run: |
-          pnpm exec wrangler preview --name "pr-$PR_NUMBER"
+          secrets=()
+          if [ -n "$PIPELINES_TOKEN" ]; then
+            jq -n '{PIPELINES_TOKEN: env.PIPELINES_TOKEN}' > "$SECRETS_FILE"
+            secrets=(--secrets-file "$SECRETS_FILE")
+          fi
+          pnpm exec wrangler preview --name "pr-$PR_NUMBER" "${secrets[@]}"
           url=$(jq -r 'select(.type == "preview") | .preview_urls[]? | select(test("\\.workers\\.dev"))' "$WRANGLER_OUTPUT_FILE_PATH" | head -1)
           # Cloudflare only returns a preview URL once a deploy has applied
           # `preview_urls: true` to the Worker, and the account has a

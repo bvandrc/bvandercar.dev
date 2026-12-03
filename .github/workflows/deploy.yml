@@ -3,7 +3,8 @@ name: Deploy
 # Deploys to Cloudflare once CI passes on main. Needs the repo secrets
 # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, BIGQUERY_CREDENTIALS, a Google
 # Cloud service account key, for PyPI download counts, and PROJECT_REPOS_TOKEN,
-# a read-only GitHub token for every project repo, private ones included. The
+# a read-only GitHub token for every project repo, private ones included,
+# with Actions read access, which the Worker also reads their pipelines with. The
 # build fails if any project's counts can't be fetched, so the live site never
 # shows the profile's older counts in their place.
 
@@ -59,3 +60,9 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: pnpm
+          # The Worker's token for each project repo's pipelines, which needs
+          # Actions read access on top of what the build reads with it.
+          secrets: |
+            PIPELINES_TOKEN
+        env:
+          PIPELINES_TOKEN: ${{ secrets.PROJECT_REPOS_TOKEN }}

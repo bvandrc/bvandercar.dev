@@ -22,6 +22,7 @@ import {
 import { Counts } from './Counts'
 import { getCardTitleId } from './lib/charts-link'
 import { getProjectCounts } from './lib/project-counts'
+import { Pipelines } from './pipelines/Pipelines'
 import { RepoLink } from './RepoLink'
 
 // A name's sizes, largest first, which it steps down only to keep its counts
@@ -172,7 +173,9 @@ export const ProjectCard = ({
                 />
               </Tooltip>
             </div>
-            <p
+            {/* A div, not a paragraph, as the pipelines' popover, which
+                opens inside it, holds more than text. */}
+            <div
               className={cn(
                 // The counts in the repo link's color, beside it.
                 'flex flex-wrap text-xs text-link-subtle',
@@ -205,11 +208,16 @@ export const ProjectCard = ({
                 className="max-w-max grow basis-0"
                 data-testid="project-counts"
               />
+              <Pipelines
+                repo={project.repo}
+                privateRepo={project.privateRepo}
+                nameId={nameId}
+              />
               {/* A private repo would 404 for a visitor. */}
               {!project.privateRepo && (
                 <RepoLink repo={project.repo} nameId={nameId} />
               )}
-            </p>
+            </div>
           </div>
           <p
             className={cn(

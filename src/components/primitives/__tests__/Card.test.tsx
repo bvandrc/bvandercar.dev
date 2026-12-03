@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { createPortal } from 'react-dom'
 
 import { Card } from '../Card'
+import { Popover } from '../Popover'
 
 const SELF = 'card'
 const TEXT = 'card-text'
@@ -87,6 +88,23 @@ describe('Card', () => {
     render(
       <Card onSurfaceClick={onSurfaceClick} data-testid={SELF}>
         {createPortal(<p data-testid={TEXT}>Some text</p>, document.body)}
+      </Card>
+    )
+
+    await user.click(screen.getByTestId(TEXT))
+    expect(onSurfaceClick).not.toHaveBeenCalled()
+  })
+
+  it('ignores a click in a popover it opens in place, inside it', async () => {
+    const user = userEvent.setup()
+    const onSurfaceClick = vi.fn()
+    render(
+      <Card onSurfaceClick={onSurfaceClick} data-testid={SELF}>
+        <Popover open content={<p data-testid={TEXT}>Some text</p>}>
+          <button type="button" data-testid={BUTTON}>
+            Open
+          </button>
+        </Popover>
       </Card>
     )
 

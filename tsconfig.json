@@ -25,5 +25,5 @@
     "jsx": "react-jsx",
     "types": ["vite/client", "vitest/globals"]
   },
-  "include": ["src", "scripts", "shared", "__tests__", "./*.ts"]
+  "include": ["src", "scripts", "shared", "worker", "__tests__", "./*.ts"]
 }

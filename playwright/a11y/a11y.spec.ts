@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 import { SELECTORS } from '~/test-support/selectors'
 import { getChartedCounts } from '../support/charted-counts'
 import { mockFramedPages } from '../support/mock-framed-pages'
+import { mockPipelines } from '../support/mock-pipelines'
 import { checkA11y } from './accessibility'
 
 const {
@@ -105,6 +106,16 @@ test.describe('Accessibility', () => {
     const preview = page.getByTestId(LIVE_PREVIEW.SELF).first()
     await preview.getByTestId(LIVE_PREVIEW.TOGGLE).click()
     await expect(preview.getByTestId(LIVE_PREVIEW.FRAME)).toBeVisible()
+
+    await checkA11y(page)
+  })
+
+  test('Open pipelines', async ({ page }) => {
+    await mockPipelines(page)
+    await page.goto('/')
+
+    await page.getByTestId(PROJECTS.PIPELINES.TOGGLE).first().click()
+    await expect(page.getByTestId(PROJECTS.PIPELINES.SELF)).toBeVisible()
 
     await checkA11y(page)
   })
