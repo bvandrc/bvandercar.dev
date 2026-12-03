@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
 import { iconsPlugin } from './scripts/icons-plugin'
+import { pipelinesPlugin } from './scripts/pipelines-plugin'
 import { isoDate } from './shared/dates'
 import { BASE_PATH, SECURITY_HEADERS } from './site.config'
 
@@ -27,7 +28,13 @@ export default defineConfig(() => ({
   // Unknown paths 404 instead of falling back to index.html, as on Cloudflare.
   // Lighthouse probes `/.well-known/` files and fails on an HTML 200.
   appType: 'mpa' as const,
-  plugins: [tailwindcss(), react(), iconsPlugin(), securityHeadersFile()],
+  plugins: [
+    tailwindcss(),
+    react(),
+    iconsPlugin(),
+    securityHeadersFile(),
+    pipelinesPlugin(),
+  ],
   // The day the site was built, which the footer shows.
   define: {
     'import.meta.env.BUILD_DATE': JSON.stringify(isoDate(Date.now())),

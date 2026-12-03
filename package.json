@@ -62,7 +62,8 @@
     "react-ga4": "^3",
     "tailwind-merge": "^3",
     "ts-extras": "^2",
-    "usehooks-ts": "^3"
+    "usehooks-ts": "^3",
+    "yaml": "^2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4",

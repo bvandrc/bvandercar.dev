@@ -23,6 +23,7 @@ export default defineConfig({
     include: [
       './src/**/*.{test,spec}.*',
       './shared/**/*.{test,spec}.*',
+      './worker/**/*.{test,spec}.*',
       './__tests__/*.{test,spec}.*',
     ],
     exclude: ['**/node_modules/**', '**/dist/**', '**/playwright/**'],

@@ -58,6 +58,15 @@ export const SELECTORS = {
       BAR: 'version-downloads-chart-bar',
       SHARE: 'version-downloads-chart-share',
     },
+    PIPELINES: {
+      SELF: 'project-pipelines',
+      TOGGLE: 'project-pipelines-toggle',
+      GRAPH: 'pipeline-graph',
+      WORKFLOW: 'pipeline-workflow',
+      STAGE: 'pipeline-stage',
+      JOB: 'pipeline-job',
+      STATUS: 'pipeline-status',
+    },
   },
   SKILLS: {
     SELF: 'skills',
