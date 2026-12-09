@@ -12,7 +12,8 @@
   --color-border: #26303f;
   --color-ink: #f0f4fa;
   --color-ink-muted: #a9b8ce;
-  /* A cyan leaning teal, for links, focus rings, and glows. */
+  /* A cyan leaning teal, for links, focus rings, and glows. `public/favicon.svg`'s
+     chevrons repeat it as `#27e0e8`, so change them with it. */
   --color-accent: oklch(82.6% 0.135 200);
   --color-accent-hover: oklch(88.8% 0.105 198);
   /* A lavender-tinted grey for a quiet link, at 7.5:1 on the surface. */
