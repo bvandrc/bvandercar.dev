@@ -12,9 +12,9 @@
   --color-border: #26303f;
   --color-ink: #f0f4fa;
   --color-ink-muted: #a9b8ce;
-  /* Tailwind's emerald-300, for links, focus rings, and glows, lightening to emerald-200 on hover. */
-  --color-accent: var(--color-emerald-300);
-  --color-accent-hover: var(--color-emerald-200);
+  /* Tailwind's teal-300, between emerald and cyan, for links, focus rings, and glows. */
+  --color-accent: var(--color-teal-300);
+  --color-accent-hover: var(--color-teal-200);
   /* A lavender-tinted grey for a quiet link, at 7.5:1 on the surface. */
   --color-link-subtle: #9da8da;
   /* GitHub's dark-theme green for contributions, for the commits chart. */
