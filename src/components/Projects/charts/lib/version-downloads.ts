@@ -9,7 +9,7 @@ export const TOP_VERSIONS = 5
 /** A bar on the versions chart: one minor version's downloads, or the rest's together. */
 export type VersionBar = {
   /** The minor version, like "4.0", or undefined for the rest together */
-  version?: string
+  version?: string | undefined
   /** How many minor versions it counts: 1, or how many the rest are */
   versionCount: number
   downloads: number

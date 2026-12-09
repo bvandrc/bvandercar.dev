@@ -12,7 +12,7 @@ export type CardProps = React.ComponentProps<'div'> & {
    * nor one something inside it cancelled, as handled. The cursor stays as is, so it suits a shortcut to
    * something a control in the card also does, not the only way to do it.
    */
-  onSurfaceClick?: () => void
+  onSurfaceClick?: (() => void) | undefined
 }
 
 /** A bordered panel that groups related content. */

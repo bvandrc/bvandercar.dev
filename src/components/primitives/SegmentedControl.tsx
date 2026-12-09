@@ -33,7 +33,7 @@ export type SegmentedControlProps<T extends string> = Omit<
    * Whether a keyboard reaches its options, which it does unless set false,
    * as for one only pointer users see, like the charts'.
    */
-  focusable?: boolean
+  focusable?: boolean | undefined
   'data-testid'?: string
 }
 

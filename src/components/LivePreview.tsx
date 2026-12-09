@@ -23,16 +23,18 @@ export type LivePreviewProps = Pick<React.ComponentProps<'div'>, 'className'> &
     /** What the page is, which names the frame for screen readers. */
     title: string
     /** How far to shrink the page on a wide screen, so more of its layout fits: 0.5 is half size. A phone shows it at full size. */
-    scale?: number
+    scale?: number | undefined
     /** Pulses a glow around the toggle, to draw the eye to it. */
     pulse?: boolean
     /** What to center on screen once opened, such as a card around it; defaults to the preview and its toggle. */
-    scrollTargetRef?: React.RefObject<HTMLElement | null>
+    scrollTargetRef?: React.RefObject<HTMLElement | null> | undefined
     /** A screenshot of the page, drawn across the toggle while it's closed below sm, where nothing beside the toggle has room for one. */
-    poster?: Pick<React.ComponentProps<'img'>, 'src' | 'srcSet'> & {
-      /** How many px of the screenshot's top to show; defaults to 64. */
-      height?: number
-    }
+    poster?:
+      | (Pick<React.ComponentProps<'img'>, 'src' | 'srcSet'> & {
+          /** How many px of the screenshot's top to show; defaults to 64. */
+          height?: number | undefined
+        })
+      | undefined
   }
 
 /** How long after opening finishes to wait before scrolling the preview on screen, in ms. */

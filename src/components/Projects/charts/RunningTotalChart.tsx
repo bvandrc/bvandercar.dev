@@ -45,16 +45,16 @@ export type RunningTotalChartProps = Pick<
    * Defaults to its own days'. A start after the first day leaves out the
    * days before it, and the line starts at the total counted by then.
    */
-  span?: DaySpan
+  span?: DaySpan | undefined
   /** What one of what it counts is called, like "commit" */
   noun: string
   tone: ChartTone
   /** What the readout says while no period is hovered */
   summary: string
   /** Whether `span` is zoomed in, which lets a mouse drag the chart along */
-  zoomed?: boolean
+  zoomed?: boolean | undefined
   /** Marked with a grey line on each day there was one, naming its latest version on hover */
-  releases?: Release[]
+  releases?: Release[] | undefined
   'data-testid': string
 }
 

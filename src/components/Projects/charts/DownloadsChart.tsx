@@ -10,7 +10,7 @@ import {
 export type DownloadsChartProps = RunningTotalChartViewProps & {
   history: DownloadHistory
   /** The registry the history is from, which the readout names; leave it out for downloads from more than one */
-  registry?: Registry
+  registry?: Registry | undefined
 }
 
 /**

@@ -13,7 +13,7 @@ export type RunningTotalPlotOptions = {
   /** The ISO date each period read out ends on, oldest first */
   periodEnds: string[]
   /** The ISO dates the plot runs from and to; its own days' where left out */
-  span?: DaySpan
+  span?: DaySpan | undefined
 }
 
 /**

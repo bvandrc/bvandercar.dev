@@ -21,7 +21,7 @@ export type LineChartHover = {
   /** Where it is along the plot, kept between the line's start and the domain's end */
   x: number
   /** The marker it's snapped to, if any */
-  marker?: number
+  marker?: number | undefined
 }
 
 // A grab cursor while there's somewhere to drag the chart to.
@@ -53,7 +53,7 @@ export type LineChartProps = PlotSize & {
   /** The caption for what the pointer is over, or for nothing, while it's off the plot */
   renderCaption: (hover: LineChartHover | undefined) => React.ReactNode
   /** The glyph in front of the caption */
-  icon?: GlyphName
+  icon?: GlyphName | undefined
   /** The point read out at `x` off a marker, which a dot and a line down the plot mark; none without it */
   getHoverPoint?: (x: number) => LineChartPoint | undefined
   /** Written beside the line's end, like its last value, while that's in view */
@@ -63,9 +63,9 @@ export type LineChartProps = PlotSize & {
   /** Whether a mouse drag moves it along, as while zoomed in, which takes `onPan` too */
   pannable?: boolean
   /** Called for a wheel turned, or a pinch, over the plot, with the x value under it and how much to scale `domain`'s width, to zoom around it; without it, the page scrolls and zooms as usual */
-  onZoom?: (anchor: number, factor: number) => void
+  onZoom?: ((anchor: number, factor: number) => void) | undefined
   /** Called for a drag, a sideways scroll, or two fingers moved, over the plot, with how much later along x to move `domain` */
-  onPan?: (delta: number) => void
+  onPan?: ((delta: number) => void) | undefined
   'data-testid'?: string
 }
 
@@ -158,8 +158,9 @@ export const LineChart = ({
   const { pointerX, pointerProps } = usePlotInput(plotRef, {
     getXAt: getShownXAt,
     valuePerPx: xPerPx,
-    onZoom,
-    onPan,
+    // Left out when unset: the gestures' options don't take an explicit undefined.
+    ...(onZoom && { onZoom }),
+    ...(onPan && { onPan }),
   })
   const hover =
     pointerX === undefined

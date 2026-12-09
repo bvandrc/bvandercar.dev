@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { objectKeys } from 'ts-extras'
+import type { UndefinedOnPartial } from 'type-fest'
 
 import {
   type ActivityHistory,
@@ -25,12 +26,16 @@ export type ProjectChartsProps = Pick<
   /** The period the charts open on, all time unless given */
   initialPeriod?: ChartPeriod
   /** The history whose commits it charts */
-  activity?: ActivityHistory
+  activity?: ActivityHistory | undefined
   /** The history whose merged PRs it charts */
-  prs?: ActivityHistory
+  prs?: ActivityHistory | undefined
   /** The downloads it charts, the registry they're from, if only one, and each version's, where counted for two or more */
-  downloads?: Pick<DownloadsChartProps, 'history' | 'registry'> &
-    Partial<Pick<VersionDownloadsChartProps, 'versionDownloads'>>
+  downloads?:
+    | (Pick<DownloadsChartProps, 'history' | 'registry'> &
+        UndefinedOnPartial<
+          Partial<Pick<VersionDownloadsChartProps, 'versionDownloads'>>
+        >)
+    | undefined
 }
 
 /**
