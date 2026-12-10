@@ -2,7 +2,7 @@ import { PROJECTS } from '@/generated/profile/content/projects'
 import { SECTIONS } from '@/generated/profile/content/sections'
 import { getAnchorId } from '@/lib/anchor-id'
 import { cn } from '@/lib/cn'
-import { Badge, type BadgeProps } from '../primitives/Badge'
+import { Badge } from '../primitives/Badge'
 import { Link, type LinkProps } from '../primitives/Link'
 import { SectionIcon, SubSectionIcon } from '../Section'
 
@@ -57,7 +57,7 @@ type ContentsLinkProps = Omit<ContentsEntry, 'inReducedContents'> &
     /** Marks it as the section the reader is in now. */
     current?: boolean
     /** Classes for the chip itself. */
-    className?: BadgeProps['className']
+    className?: string
     'data-testid': string
   }
 
