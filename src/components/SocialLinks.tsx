@@ -16,7 +16,11 @@ const EMAIL_HREF = buildMailtoHref({
 })
 
 type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> & {
-  /** Whether its label shows beside its logo, which it does unless false */
+  /**
+   * Whether its label shows beside its logo.
+   *
+   * @default true
+   */
   showLabels?: boolean
   /** The tooltip, naming where the link goes. */
   tooltip: TooltipProps['content']
