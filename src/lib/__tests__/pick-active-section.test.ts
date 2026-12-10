@@ -35,9 +35,11 @@ describe('pickActiveSection', () => {
     const CASES = [
       // Its top right at 120px.
       [80, 'first'],
+      // Well into the first, the second's top still short of 120px.
       [400, 'first'],
       // The next one's top just past it.
       [521, 'second'],
+      // The last's top past it too, the second's scrolled off the top.
       [700, 'last'],
     ] as const
     for (const [scrolled, expected] of CASES) {

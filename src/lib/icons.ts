@@ -20,7 +20,7 @@ export const SKILL_BADGES = SKILLS.flatMap(({ rows }) => rows).flatMap(
 )
 
 /** Every interface glyph and logo the site's own code draws, by its Iconify name. */
-export const UI_ICON_NAMES = [
+const UI_ICON_NAMES = [
   'arrow-up',
   'chevron-down',
   'chevron-right',
@@ -34,7 +34,7 @@ export const UI_ICON_NAMES = [
 export type UiIconName = (typeof UI_ICON_NAMES)[number]
 
 /** The glyphs the profile content gives the section and group headings. */
-export const SECTION_GLYPHS = uniq([
+const SECTION_GLYPHS = uniq([
   ...Object.values(SECTIONS).flatMap(
     ({ glyph }: SectionHeading) => glyph ?? []
   ),

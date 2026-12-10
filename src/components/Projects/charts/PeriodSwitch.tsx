@@ -1,6 +1,9 @@
 import { objectEntries } from 'ts-extras'
 
-import { SegmentedControl } from '@/components/primitives/SegmentedControl'
+import {
+  SegmentedControl,
+  type SegmentedControlProps,
+} from '@/components/primitives/SegmentedControl'
 import type { ChartPeriod } from '~/counts'
 
 // What each period's option says, in the order they sit.
@@ -21,9 +24,9 @@ export type PeriodSwitchProps = {
   /** The periods it offers, which sit in the same order whichever they are */
   periods: ChartPeriod[]
   /** The period chosen */
-  period: ChartPeriod
+  period: SegmentedControlProps<ChartPeriod>['value']
   /** Called with the period whose option is clicked */
-  onChange: (period: ChartPeriod) => void
+  onChange: SegmentedControlProps<ChartPeriod>['onChange']
 }
 
 /**

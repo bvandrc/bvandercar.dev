@@ -27,6 +27,9 @@ const TOOLTIP_CLASSES = {
  * Takes whether the counts may chart at all. Loading them for one set of
  * counts loads them for every other, mounted or mounted later.
  */
+// Loaded on its own, with the histories it charts, the first time a project's
+// counts are hovered, so neither the charts' code, gestures included, nor
+// their data is in the page's first load.
 const useLazyCharts = createLazyLoad(() =>
   Promise.all([
     import('./charts/ProjectCharts'),
@@ -95,7 +98,7 @@ export type CountsProps = Pick<TooltipProps, 'open' | 'onOpenChange'> &
     getCharts: (charts: LazyCharts) => CountsCharts | undefined
     /** Sits in a link, whose keyboard focus opens the tooltip, and which a mouse click follows */
     inLink?: boolean
-    className?: string
+    className?: React.ComponentProps<'span'>['className']
     'data-testid': string
     /** Words beside the glyphs, which open the tooltip too */
     children?: React.ReactNode

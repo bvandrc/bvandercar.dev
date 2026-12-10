@@ -28,6 +28,26 @@ import { RepoLink } from './RepoLink'
 // on its line.
 const NAME_SIZES = ['text-lg', 'text-base', 'text-[15px]']
 
+// A card's classes as laid out, by element. A centered card spans its group's
+// width, so from md, where other groups' cards pair up, it centers its name
+// and blurb, with its counts on the right. Below md, it lines up like the rest.
+const LAYOUT_CLASSES = {
+  START: { HEADER: '', NAME: '', TYPE_ICON: '', COUNTS: '', BLURB: '' },
+  CENTERED: {
+    HEADER: 'md:grid md:grid-cols-[1fr_auto_1fr]',
+    NAME: 'relative md:col-start-2',
+    // A centered name centers by its own text: its icon hangs off its right,
+    // out of the width being centered.
+    TYPE_ICON:
+      'md:absolute md:top-1/2 md:left-full md:ml-2 md:-translate-y-1/2',
+    COUNTS: 'md:col-start-3',
+    BLURB: 'md:text-center',
+  },
+} as const satisfies Record<
+  'START' | 'CENTERED',
+  Record<'HEADER' | 'NAME' | 'TYPE_ICON' | 'COUNTS' | 'BLURB', string>
+>
+
 /** Where the site serves a repo-relative path ('./project-screenshots/…') from public/. */
 const getPublicUrl = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\.\//, '')}`
@@ -62,6 +82,7 @@ export const ProjectCard = ({
   const nameId = useId()
   const cardId = getAnchorId(project.name)
   const cardRef = useRef<HTMLDivElement>(null)
+  const layout = LAYOUT_CLASSES[centered ? 'CENTERED' : 'START']
   const isMobile = useIsMobile()
   const typeIcon = TYPE_ICONS[project.type]
   const countsFields = pick(project, COUNTS_FIELDS)
@@ -129,18 +150,11 @@ export const ProjectCard = ({
             id={getCardTitleId(cardId)}
             className={cn(
               'flex flex-wrap items-start justify-between gap-x-4 gap-y-1',
-              // A centered card spans its group's width, so from md, where
-              // other groups' cards pair up, it centers its name and blurb,
-              // with its counts on the right. Below md, it lines up like the
-              // rest.
-              centered && 'md:grid md:grid-cols-[1fr_auto_1fr]'
+              layout.HEADER
             )}>
             <div
               ref={nameRef}
-              className={cn(
-                'flex shrink-0 items-center gap-2',
-                centered && 'relative md:col-start-2'
-              )}>
+              className={cn('flex shrink-0 items-center gap-2', layout.NAME)}>
               <h4
                 className={cn(
                   'font-semibold',
@@ -162,13 +176,7 @@ export const ProjectCard = ({
                   color={THEME_COLORS.INK_MUTED}
                   alt={typeIcon.title}
                   size={14}
-                  className={cn(
-                    'size-3.5',
-                    // A centered name centers by its own text: its icon
-                    // hangs off its right, out of the width being centered.
-                    centered &&
-                      'md:absolute md:top-1/2 md:left-full md:ml-2 md:-translate-y-1/2'
-                  )}
+                  className={cn('size-3.5', layout.TYPE_ICON)}
                 />
               </Tooltip>
             </div>
@@ -187,7 +195,7 @@ export const ProjectCard = ({
                 // the name's 24px one; with "repo" wrapped below, the pair
                 // outgrows it and starts 2px down.
                 'mt-0.5 min-h-5 items-center',
-                centered && 'md:col-start-3'
+                layout.COUNTS
               )}>
               {/* Beside the repo link, not in it, so a press on them only toggles their charts. */}
               <Counts
@@ -217,7 +225,7 @@ export const ProjectCard = ({
               // Closer to the name than the card's gap, as the name's own
               // words.
               '-mt-1',
-              centered && 'md:text-center'
+              layout.BLURB
             )}
             data-testid="project-blurb">
             {/* Its counts are the ones its glyphs show. */}
@@ -258,15 +266,16 @@ export const ProjectCard = ({
           // What the site looks like, until its live preview takes over. From
           // sm: below, the toggle carries it.
           <div className="relative hidden w-60 shrink-0 sm:block">
-            {/* Out of the flow, so it fills the height the name, blurb, and
-                toggle give the card, rather than adding its own. */}
             <img
               {...thumbnail}
               alt={`${project.name} screenshot`}
               sizes="240px"
               loading="lazy"
               className={cn(
-                'absolute inset-0 size-full rounded-md border border-border',
+                // Out of the flow, so it fills the height the name, blurb,
+                // and toggle give the card, rather than adding its own.
+                'absolute inset-0 size-full',
+                'rounded-md border border-border',
                 // Cropped to fit, keeping the page's top left corner, where its
                 // header and the start of its text are.
                 'object-cover object-left-top',

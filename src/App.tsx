@@ -27,9 +27,10 @@ export const App = () => {
         )}>
         <div
           className={cn(
+            'flex flex-col',
             // On a phone, the contents as near the header as its own rows are to
             // each other.
-            'flex flex-col gap-3',
+            'gap-3',
             // From sm, where the header ends in its intro, as far below it as
             // the projects' heading is below the contents.
             'sm:gap-6'

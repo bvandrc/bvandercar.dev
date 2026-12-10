@@ -26,6 +26,7 @@ describe('getChipSectionId', () => {
 
   it('gives a section without one the nearest chip above it', () => {
     const CASES = [
+      // Under the first chip.
       ['under-first', 'first'],
       // Not the first chip, above the one before it.
       ['under-second', 'second'],

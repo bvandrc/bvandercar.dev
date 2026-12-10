@@ -40,9 +40,11 @@ describe('Card', () => {
     renderCard(onSurfaceClick)
 
     for (const testId of [
+      // A link.
       LINK,
       // Inside a link, which still takes the click.
       LINK_TEXT,
+      // A button.
       BUTTON,
     ]) {
       await user.click(screen.getByTestId(testId))

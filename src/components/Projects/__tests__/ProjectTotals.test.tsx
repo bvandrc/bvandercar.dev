@@ -123,7 +123,7 @@ vi.mock('@/generated/package-downloads', () => ({
 /** Renders the totals, and returns their link. */
 const renderTotals = () => {
   renderWithProviders(<ProjectTotals />)
-  return screen.getByTestId(TOTALS.LINK)
+  return screen.getByTestId(TOTALS.SELF)
 }
 
 /** Waits for the open tooltip's charts to load, and returns the tooltip. */
@@ -148,6 +148,7 @@ describe('ProjectTotals', () => {
 
     await userEvent.setup().hover(screen.getByTestId(TOTALS.COUNTS))
     const tooltip = await findLoadedTooltip()
+    // Every chart it draws, each with its own total.
     const CASES = [
       [COMMITS_CHART, '1K'],
       [PRS_CHART, '60'],

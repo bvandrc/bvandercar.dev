@@ -34,13 +34,15 @@ export const SELECTORS = {
   },
   PROJECTS: {
     SELF: 'projects',
-    CARD: 'project-card',
-    BLURB: 'project-blurb',
-    THUMBNAIL: 'project-thumbnail',
-    REPO_LINK: 'project-repo-link',
-    COUNTS: 'project-counts',
+    CARD: {
+      SELF: 'project-card',
+      BLURB: 'project-blurb',
+      THUMBNAIL: 'project-thumbnail',
+      REPO_LINK: 'project-repo-link',
+      COUNTS: 'project-counts',
+    },
     TOTALS: {
-      LINK: 'project-totals-link',
+      SELF: 'project-totals-link',
       COUNTS: 'project-totals',
       WORDS: 'project-totals-words',
     },

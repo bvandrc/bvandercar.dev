@@ -42,12 +42,10 @@ export type ProjectChartsProps = Pick<
  * days, or 30 days: the line charts zoom to the period, and the versions bar
  * its downloads. A period reaching back past where the line charts start
  * would show the same as all time, so it's left out, and with none left, so
- * are the buttons. Mounted with the tooltip it sits in,
- * so each opening starts on `initialPeriod`, or all time where that's left
- * out.
- * Loaded on its own, with the histories it charts, the first time a
- * project's counts are hovered, so neither the charts' code, gestures
- * included, nor their data is in the page's first load.
+ * are the buttons.
+ *
+ * Mounted with the tooltip it sits in, so each opening starts on
+ * `initialPeriod`, or all time where that's left out.
  */
 export const ProjectCharts = ({
   activity,

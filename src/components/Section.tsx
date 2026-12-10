@@ -6,7 +6,7 @@ import { getAnchorId } from '@/lib/anchor-id'
 import { cn } from '@/lib/cn'
 import type { GlyphName } from '@/lib/icons'
 import { BrandIcon } from './primitives/BrandIcon'
-import { Icon } from './primitives/Icon'
+import { Icon, type IconProps } from './primitives/Icon'
 
 type TitledSectionProps = Omit<
   React.ComponentProps<'section'>,
@@ -14,9 +14,9 @@ type TitledSectionProps = Omit<
 > & {
   level: 'h2' | 'h3'
   /** The heading's type, and any spacing that differs from the default. */
-  headingClassName: string
+  headingClassName: React.ComponentProps<'h2'>['className']
   /** Classes for the title's own box, between the two icons. */
-  titleClassName?: string
+  titleClassName?: React.ComponentProps<'span'>['className']
   /** Drawn on both sides of the title, and decorative. */
   icon: React.ReactNode
   title: string
@@ -73,7 +73,7 @@ export type SectionProps = SectionPropsCommon & {
 
 type SectionIconProps = Pick<SectionProps, 'glyph'> & {
   /** Sizes it, in place of the 1.25em it takes in a section's heading. */
-  className?: string
+  className?: IconProps['className']
 }
 
 /** A section heading's glyph, in the site's orange. */
@@ -112,7 +112,7 @@ export type SubSectionProps = SectionPropsCommon & {
 
 type SubSectionIconProps = Pick<SubSectionProps, 'icon'> & {
   /** Sizes it, in place of the 1.25em it takes in a group's heading. */
-  className?: string
+  className?: IconProps['className']
 }
 
 /** A group heading's glyph in its color, or its brand logo. */

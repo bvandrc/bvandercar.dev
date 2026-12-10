@@ -5,4 +5,3 @@ export {
   type LineChartPoint,
   type LineChartProps,
 } from './LineChart'
-export type { PlotDomain, PlotRange } from './lib/plot'

@@ -12,9 +12,9 @@ export type PopoverProps = Pick<
   > & {
     /** What it shows while open. */
     content: React.ReactNode
+    'data-testid'?: string
     /** The trigger: one element that takes a ref and spreads its props, like a `button`. */
     children: React.ReactElement
-    'data-testid'?: string
   }
 
 /**

@@ -12,7 +12,7 @@ const buildTarget = (query: string) =>
   }) satisfies UrlHashTarget
 
 /** Puts an element with `id` on the page, and returns it with its mocked `scrollIntoView`. */
-const createElement = (id: string) => {
+const createTarget = (id: string) => {
   const element = document.createElement('div')
   element.id = id
   document.body.append(element)
@@ -27,8 +27,8 @@ describe('scrollToUrlTarget', () => {
   })
 
   it("centers the card's title where the target asks for its charts, leaving their tooltip room above it", () => {
-    const card = createElement(CARD_ID)
-    const title = createElement(getCardTitleId(CARD_ID))
+    const card = createTarget(CARD_ID)
+    const title = createTarget(getCardTitleId(CARD_ID))
 
     scrollToUrlTarget(card.element, buildTarget('show_charts=true'))
     expect(title.scrollIntoView).toHaveBeenCalledWith({
@@ -40,14 +40,14 @@ describe('scrollToUrlTarget', () => {
 
   it('lands anything else at its top: a target not asking, or one with no card title, like a section', () => {
     const CASES = [
+      // A card's, not asking for its charts.
       { query: '', hasTitle: true },
+      // Asking for charts, with no card title to center.
       { query: 'show_charts=true', hasTitle: false },
     ]
     for (const { query, hasTitle } of CASES) {
-      const card = createElement(CARD_ID)
-      const title = hasTitle
-        ? createElement(getCardTitleId(CARD_ID))
-        : undefined
+      const card = createTarget(CARD_ID)
+      const title = hasTitle ? createTarget(getCardTitleId(CARD_ID)) : undefined
 
       scrollToUrlTarget(card.element, buildTarget(query))
       expect(card.scrollIntoView, query).toHaveBeenCalledWith({

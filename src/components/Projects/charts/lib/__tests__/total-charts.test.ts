@@ -1,5 +1,8 @@
 import type { ProjectPackage } from '@/components/Projects/lib/project-counts'
-import type { PACKAGE_DOWNLOADS } from '@/generated/package-downloads'
+import type {
+  PACKAGE_DOWNLOADS,
+  PACKAGE_RELEASES,
+} from '@/generated/package-downloads'
 import type { REPO_ACTIVITY } from '@/generated/repo-activity'
 import type { ActivityHistory } from '~/counts'
 import { getTotalCharts } from '../total-charts'
@@ -72,7 +75,7 @@ vi.mock('@/generated/package-downloads', () => ({
       },
     },
   } satisfies typeof PACKAGE_DOWNLOADS,
-  PACKAGE_RELEASES: { npm: {}, pypi: {} },
+  PACKAGE_RELEASES: { npm: {}, pypi: {} } satisfies typeof PACKAGE_RELEASES,
 }))
 
 const PACKAGES = [
@@ -94,7 +97,7 @@ describe('getTotalCharts', () => {
       // The later repo's join in from Mar 10.
       commits: [...buildDays(8, 1), ...buildDays(11, 3)],
       prs: [...buildDays(8, 0), ...buildDays(11, 1)],
-    }
+    } satisfies ActivityHistory
     expect(charts).toMatchObject({
       activity: ACTIVITY,
       prs: ACTIVITY,
@@ -173,7 +176,9 @@ describe('getTotalCharts', () => {
     const CASES = [
       // 11 days.
       [[LATER_REPO], []],
+      // No projects at all.
       [[], []],
+      // A repo and package with no history fetched.
       [['unfetched-repo'], [{ registry: 'npm', name: 'unfetched-package' }]],
     ] satisfies [string[], ProjectPackage[]][]
     for (const [repos, packages] of CASES) {

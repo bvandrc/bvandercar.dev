@@ -3,9 +3,9 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 import { SELECTORS } from '~/test-support/selectors'
 import { getChartedCard, getChartedCounts } from '../support/charted-counts'
 
-const { LINE_CHART } = SELECTORS
-const { CHART_PERIOD, COUNTS, COMMITS_CHART, DOWNLOADS_CHART } =
-  SELECTORS.PROJECTS
+const { LINE_CHART, TOOLTIP } = SELECTORS
+const { CHART_PERIOD, COMMITS_CHART, DOWNLOADS_CHART } = SELECTORS.PROJECTS
+const { COUNTS } = SELECTORS.PROJECTS.CARD
 
 /** Waits two frames, for what a state change rendered to show. */
 const waitForFrames = (page: Page) =>
@@ -16,20 +16,17 @@ const waitForFrames = (page: Page) =>
       )
   )
 
-/**
- * Asserts the card with `id` has scrolled into view with its counts' charts
- * open above them, past the scroll to it, which closes a tooltip opened before
- * it.
- */
+/** Asserts the card with `id` has scrolled into view with its counts' charts open above them. */
 const expectChartsOpenOn = async (page: Page, id: string) => {
   const card = page.locator(`#${id}`)
   await expect(card).toBeInViewport()
+  // Past the scroll to it, which closes a tooltip opened before it.
   await waitForFrames(page)
   // Its trigger says it's closed at once, where a closed tooltip lingers
   // through its fade-in.
   const counts = card.getByTestId(COUNTS)
   await expect(counts).toHaveAttribute('data-state', /open$/)
-  const tooltip = page.getByTestId(SELECTORS.TOOLTIP)
+  const tooltip = page.getByTestId(TOOLTIP)
   await expect(tooltip.getByTestId(COMMITS_CHART)).toBeVisible()
   await expect(tooltip.getByTestId(DOWNLOADS_CHART)).toBeVisible()
   // Above the counts, where landing their card's title centered leaves it room.
@@ -59,7 +56,7 @@ test("hovering a project's counts charts its commits and npm downloads as runnin
 
   const counts = getChartedCounts(page)
   await counts.hover()
-  const tooltip = page.getByTestId(SELECTORS.TOOLTIP)
+  const tooltip = page.getByTestId(TOOLTIP)
   const activity = tooltip.getByTestId(COMMITS_CHART)
   const downloads = tooltip.getByTestId(DOWNLOADS_CHART)
   // Each chart ends at the count its glyph shows, shortened the same way:
@@ -86,7 +83,7 @@ test("the wheel zooms both of a project's charts around the pointer, without scr
   await page.goto('/')
 
   await getChartedCounts(page).hover()
-  const tooltip = page.getByTestId(SELECTORS.TOOLTIP)
+  const tooltip = page.getByTestId(TOOLTIP)
   const totals = tooltip.getByTestId(LINE_CHART.END_LABEL)
   await expect(totals).toHaveCount(2)
   const scrollY = await page.evaluate(() => window.scrollY)
@@ -123,9 +120,7 @@ test('a URL whose `#` names a card, and asks for its charts, opens on the card w
 
   // Its period buttons' focus and blur mustn't close the tooltip they sit in.
   const counts = page.locator(`#${id}`).getByTestId(COUNTS)
-  const periods = page
-    .getByTestId(SELECTORS.TOOLTIP)
-    .getByTestId(CHART_PERIOD.OPTION)
+  const periods = page.getByTestId(TOOLTIP).getByTestId(CHART_PERIOD.OPTION)
   for (const option of [periods.last(), periods.first()]) {
     await option.click()
     await expect(option).toHaveAttribute('aria-checked', 'true')

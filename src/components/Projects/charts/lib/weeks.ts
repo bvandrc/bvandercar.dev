@@ -31,7 +31,7 @@ export const sumWeeks = (
   })
 
 /** The busiest of weeks, the earliest of any that tie. */
-export const getPeakWeek = (weeks: Week[]) =>
+const getPeakWeek = (weeks: Week[]) =>
   weeks.reduce((peak, week) => (week.count > peak.count ? week : peak))
 
 /** Weekly counts in a sentence, like "Weekly commits since Mar 2025, peaking at 40 in the week of Mar 2, 2026", for `what` counted since `firstDay`. */

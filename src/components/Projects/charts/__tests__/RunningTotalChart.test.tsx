@@ -41,11 +41,12 @@ describe('RunningTotalChart', () => {
     renderChart()
     const readout = screen.getByTestId(CAPTION)
 
-    // Past either end of the plot clamps to its first or last week.
     const CASES = [
+      // Past the plot's start clamps to its first week.
       [-20, 'Through Mar 8, 2026: 5 commits'],
       // Closer to the middle week than to either end.
       [140, 'Through Mar 15, 2026: 1,205 commits'],
+      // Past the plot's end clamps to its last week.
       [400, 'Through Mar 22, 2026: 1,217 commits'],
     ] as const
     for (const [clientX, expected] of CASES) {

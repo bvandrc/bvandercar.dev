@@ -7,7 +7,8 @@ import { SELECTORS } from '~/test-support/selectors'
 import { ProjectCard } from '../ProjectCard'
 
 const { LIVE_PREVIEW } = SELECTORS
-const { CARD, BLURB, COUNTS, COMMITS_CHART, THUMBNAIL } = SELECTORS.PROJECTS
+const { CARD, COMMITS_CHART } = SELECTORS.PROJECTS
+const { BLURB, COUNTS, THUMBNAIL } = CARD
 const { END_LABEL } = SELECTORS.LINE_CHART
 
 // Hoisted with the mocks below, which run before the file's other top-level code.
@@ -18,7 +19,10 @@ vi.mock('@/generated/profile/repo-counts', async (importOriginal) => {
     await importOriginal<typeof import('@/generated/profile/repo-counts')>()
   // Older than this site's fetch, as it would be.
   return {
-    REPO_COUNTS: { ...REPO_COUNTS, [COUNTED_REPO]: { commits: 600, prs: 41 } },
+    REPO_COUNTS: {
+      ...REPO_COUNTS,
+      [COUNTED_REPO]: { commits: 600, prs: 41 },
+    } satisfies typeof REPO_COUNTS,
   }
 })
 
@@ -29,7 +33,7 @@ vi.mock('@/generated/repo-activity-totals', async (importOriginal) => {
     REPO_ACTIVITY_TOTALS: {
       ...REPO_ACTIVITY_TOTALS,
       [COUNTED_REPO]: { commits: 600, prs: 587 },
-    },
+    } satisfies typeof REPO_ACTIVITY_TOTALS,
   }
 })
 
@@ -48,7 +52,7 @@ vi.mock('@/generated/repo-activity', async (importOriginal) => {
         commits: [600, ...QUIET_DAYS],
         prs: [587, ...QUIET_DAYS],
       },
-    },
+    } satisfies typeof REPO_ACTIVITY,
   }
 })
 
@@ -71,7 +75,7 @@ const renderPreviewCard = (onPreviewOpen?: () => void) => {
     throw new Error('No project has a live preview')
   }
   renderCard(project, onPreviewOpen)
-  return screen.getByTestId(CARD)
+  return screen.getByTestId(CARD.SELF)
 }
 
 describe('ProjectCard', () => {

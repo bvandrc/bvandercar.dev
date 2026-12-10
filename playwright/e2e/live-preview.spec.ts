@@ -19,7 +19,8 @@ test('a project live preview loads its site once opened', async ({ page }) => {
   // Fails if the CSP's frame-src blocks the site.
   await expect(
     preview
-      .frameLocator(`[data-testid="${LIVE_PREVIEW.FRAME}"]`)
+      .getByTestId(LIVE_PREVIEW.FRAME)
+      .contentFrame()
       .getByText(MOCK_FRAMED_PAGE_TEXT)
   ).toBeVisible()
 })

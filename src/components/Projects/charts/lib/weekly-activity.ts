@@ -16,10 +16,8 @@ export const getActivityWeekEnds = ({ firstDay, lastDay }: ActivityHistory) =>
   )
 
 /** The history's commits, or merged PRs, in each of its weeks, Monday to Sunday, the first starting on its first day. */
-export const getActivityWeeks = (
-  history: ActivityHistory,
-  kind: ActivityKind
-) => sumWeeks(history.firstDay, history[kind], getActivityWeekEnds(history))
+const getActivityWeeks = (history: ActivityHistory, kind: ActivityKind) =>
+  sumWeeks(history.firstDay, history[kind], getActivityWeekEnds(history))
 
 /**
  * The ISO date the running total of commits reaches `count`.

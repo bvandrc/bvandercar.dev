@@ -1,10 +1,10 @@
-import { sum } from 'es-toolkit'
+import { sum, sumBy } from 'es-toolkit'
 import { objectEntries } from 'ts-extras'
 
 import { formatNumber } from '@/lib/format-count'
 
 /** How many minor versions get a bar of their own; the rest share one. */
-export const TOP_VERSIONS = 5
+const TOP_VERSIONS = 5
 
 /** A bar on the versions chart: one minor version's downloads, or the rest's together. */
 export type VersionBar = {
@@ -54,7 +54,7 @@ export const getVersionBars = (
           toBar(
             undefined,
             rest.length,
-            sum(rest.map(([, downloads]) => downloads))
+            sumBy(rest, ([, downloads]) => downloads)
           ),
         ]
       : []),

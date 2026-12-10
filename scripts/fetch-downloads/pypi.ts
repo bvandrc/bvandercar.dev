@@ -118,8 +118,9 @@ const runQuery = async <T>(
 
 /**
  * Each package's first upload day, by package, adding to `cache` any it
- * lacks. One with no uploads is left out.
+ * lacks.
  *
+ * One with no uploads is left out.
  * Read from BigQuery's upload records rather than PyPI's JSON API, which
  * drops a deleted release, so a package whose first releases were deleted
  * still counts the downloads they had.
