@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 
-import { PLOT, type PlotSize } from '@/components/primitives/LineChart/lib/plot'
 import { turnWheel } from '@/test-helpers/wheel'
 import { SELECTORS } from '~/test-support/selectors'
 import {
@@ -8,6 +7,7 @@ import {
   type LineChartHover,
   type LineChartProps,
 } from '../LineChart'
+import { PLOT, type PlotSize } from '../lib/plot'
 
 const { PLOT: PLOT_ID, CAPTION, DOT, MARKER } = SELECTORS.LINE_CHART
 
