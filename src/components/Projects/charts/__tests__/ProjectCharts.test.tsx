@@ -1,10 +1,10 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import type { DaySpan } from '@/components/Projects/charts/lib/spans'
 import { turnWheel } from '@/test-helpers/wheel'
 import type { ActivityHistory, DownloadHistory, Release } from '~/counts'
 import { SELECTORS } from '~/test-support/selectors'
+import type { DaySpan } from '../lib/spans'
 import { ProjectCharts, type ProjectChartsProps } from '../ProjectCharts'
 
 const {
