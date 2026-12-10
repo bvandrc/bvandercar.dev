@@ -1,12 +1,11 @@
 import { buildMailtoHref } from '@bvandrc/react-toolkit'
-import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/cn'
 import type { UiIconName } from '@/lib/icons'
 import { GITHUB_PROFILE_URL } from '~/github'
 import { Icon, type IconProps } from './primitives/Icon'
 import { Link, type LinkProps } from './primitives/Link'
-import { Tooltip } from './primitives/Tooltip'
+import { Tooltip, type TooltipProps } from './primitives/Tooltip'
 
 /** My email, with a subject that says the sender found it here. */
 const EMAIL_HREF = buildMailtoHref({
@@ -16,74 +15,76 @@ const EMAIL_HREF = buildMailtoHref({
   subject: 'From bvandercar.dev',
 })
 
-const labelVariants = cva('', {
-  variants: {
-    // Hidden, the label still names the link to a screen reader.
-    labels: { shown: '', hidden: 'sr-only' },
-  },
-  defaultVariants: { labels: 'shown' },
-})
-
-type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> &
-  VariantProps<typeof labelVariants> & {
-    /** The tooltip, naming where the link goes. */
-    tooltip: string
-    /** The site's logo, shown before the text at its size, in the link's own color. */
-    icon: UiIconName
-    /** Adjusts the logo's drawing, as for one that would otherwise look off beside the others. */
-    iconClassName?: IconProps['className']
-    children: React.ReactNode
-  }
+type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> & {
+  /**
+   * Whether its label shows beside its logo.
+   *
+   * @default true
+   */
+  showLabels?: boolean
+  /** The tooltip, naming where the link goes. */
+  tooltip: TooltipProps['content']
+  /** The site's logo, shown before the text at its size, in the link's own color. */
+  icon: UiIconName
+  /** Adjusts the logo's drawing, as for one that would otherwise look off beside the others. */
+  iconClassName?: IconProps['className']
+  /** The link's text, or, not shown, its accessible name alone */
+  label: string
+}
 
 /** A link to one of my profiles, or my email, with its logo. */
 const SocialLink = ({
   tooltip,
   icon,
   iconClassName,
-  labels,
-  children,
+  showLabels = true,
+  label,
   ...linkProps
 }: SocialLinkProps) => (
   <Tooltip content={tooltip}>
-    <Link {...linkProps} className="inline-flex items-center gap-2">
+    <Link
+      {...linkProps}
+      // Hidden, the label still names the link to a screen reader.
+      aria-label={showLabels ? undefined : label}
+      className="inline-flex items-center gap-2">
       <Icon name={icon} className={iconClassName} />
-      <span className={labelVariants({ labels })}>{children}</span>
+      {showLabels && <span>{label}</span>}
     </Link>
   </Tooltip>
 )
 
-type SocialLinksProps = Pick<SocialLinkProps, 'tone' | 'labels'>
+type SocialLinksProps = Pick<SocialLinkProps, 'tone' | 'showLabels'>
 
 /**
  * Links to my GitHub and LinkedIn profiles and my email, laid out by the row they're placed in.
  *
- * `labels: 'hidden'` shows their icons alone, named by their tooltips, at the size of the text
- * around them.
+ * `showLabels: false` shows their icons alone, at the size of the text around
+ * them, their labels naming them to screen readers only.
  */
-export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
+export const SocialLinks = ({ tone, showLabels }: SocialLinksProps) => (
   <>
     <SocialLink
       href={GITHUB_PROFILE_URL}
       tone={tone}
-      labels={labels}
+      showLabels={showLabels}
       newTab
       tooltip="GitHub Profile"
-      icon="simple-icons:github">
-      GitHub
-    </SocialLink>
+      icon="simple-icons:github"
+      label="GitHub"
+    />
     <SocialLink
       href="https://www.linkedin.com/in/blake-vandercar"
       tone={tone}
-      labels={labels}
+      showLabels={showLabels}
       newTab
       tooltip="LinkedIn Profile"
-      icon="simple-icons:linkedin">
-      LinkedIn
-    </SocialLink>
+      icon="simple-icons:linkedin"
+      label="LinkedIn"
+    />
     <SocialLink
       href={EMAIL_HREF}
       tone={tone}
-      labels={labels}
+      showLabels={showLabels}
       tooltip="Email Me"
       icon="mail"
       iconClassName={cn(
@@ -93,8 +94,8 @@ export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
         'scale-120',
         // Lines 2.5 of its 24 units once scaled, as bold as the logos' marks.
         '[&_g]:[stroke-width:2.08]'
-      )}>
-      Email
-    </SocialLink>
+      )}
+      label="Email"
+    />
   </>
 )

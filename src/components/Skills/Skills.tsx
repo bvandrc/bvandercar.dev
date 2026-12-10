@@ -73,9 +73,10 @@ const SkillGroup = ({ group }: { group: SkillSection }) => {
         ref={ref}
         data-testid="skill-group-rows"
         className={cn(
+          'grid w-fit self-center',
           // The labels' column gives up its room first, so a label only wraps
           // where its badges couldn't otherwise keep their lines.
-          'grid w-fit grid-cols-[1fr_auto] self-center',
+          'grid-cols-[1fr_auto]',
           'gap-x-2 gap-y-3 sm:gap-x-3',
           'sm:max-w-lg sm:translate-x-(--first-row-shift)'
         )}>

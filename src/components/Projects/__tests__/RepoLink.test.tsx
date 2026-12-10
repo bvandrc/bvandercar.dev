@@ -13,7 +13,7 @@ const renderLink = () => {
       <RepoLink repo="some-repo" nameId="project-name" />
     </>
   )
-  return screen.getByTestId(SELECTORS.PROJECTS.REPO_LINK)
+  return screen.getByTestId(SELECTORS.PROJECTS.CARD.REPO_LINK)
 }
 
 describe('RepoLink', () => {

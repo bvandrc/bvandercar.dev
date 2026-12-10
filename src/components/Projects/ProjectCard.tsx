@@ -258,15 +258,16 @@ export const ProjectCard = ({
           // What the site looks like, until its live preview takes over. From
           // sm: below, the toggle carries it.
           <div className="relative hidden w-60 shrink-0 sm:block">
-            {/* Out of the flow, so it fills the height the name, blurb, and
-                toggle give the card, rather than adding its own. */}
             <img
               {...thumbnail}
               alt={`${project.name} screenshot`}
               sizes="240px"
               loading="lazy"
               className={cn(
-                'absolute inset-0 size-full rounded-md border border-border',
+                // Out of the flow, so it fills the height the name, blurb,
+                // and toggle give the card, rather than adding its own.
+                'absolute inset-0 size-full',
+                'rounded-md border border-border',
                 // Cropped to fit, keeping the page's top left corner, where its
                 // header and the start of its text are.
                 'object-cover object-left-top',

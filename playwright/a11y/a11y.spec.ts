@@ -19,10 +19,14 @@ test.describe('Accessibility', () => {
   test('Home page', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByTestId(HEADER.TITLE)).toBeVisible()
-    await expect(page.getByTestId(PROJECTS.CARD).first()).toBeVisible()
-    await expect(page.getByTestId(BEYOND_CODE)).toBeVisible()
-    await expect(page.getByTestId(FOOTER.SELF)).toBeVisible()
+    for (const testId of [
+      HEADER.TITLE,
+      PROJECTS.CARD.SELF,
+      BEYOND_CODE,
+      FOOTER.SELF,
+    ]) {
+      await expect(page.getByTestId(testId).first(), testId).toBeVisible()
+    }
 
     await checkA11y(page)
   })
@@ -65,7 +69,7 @@ test.describe('Accessibility', () => {
 
     // Keyboard focus on a card's counts opens their tooltip, which is how the
     // mobile project gets one.
-    await page.getByTestId(PROJECTS.COUNTS).first().focus()
+    await page.getByTestId(PROJECTS.CARD.COUNTS).first().focus()
     await expect(page.getByTestId(TOOLTIP)).toBeVisible()
 
     // Radix portals the tooltip to the end of <body>, outside every landmark,
@@ -90,7 +94,7 @@ test.describe('Accessibility', () => {
 
     // Charted where the build fetched every project's counts, in words where
     // it couldn't, as in CI's test builds.
-    await page.getByTestId(PROJECTS.TOTALS.LINK).focus()
+    await page.getByTestId(PROJECTS.TOTALS.SELF).focus()
     await expect(page.getByTestId(TOOLTIP)).toBeVisible()
     await expect(page.getByTestId(PROJECTS.CHARTS_LOADING)).toHaveCount(0)
 

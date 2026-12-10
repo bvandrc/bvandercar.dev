@@ -1,6 +1,7 @@
 import { useIntersectionObserver } from 'usehooks-ts'
 
-import { List } from '../primitives/List'
+import { List } from '@/components/primitives/List'
+import { cn } from '@/lib/cn'
 import { ContentsBar } from './ContentsBar'
 import { ContentsLink } from './ContentsLink'
 import { useContentsChips } from './hooks/useContentsChips'
@@ -28,8 +29,12 @@ export const Contents = () => {
   return (
     <>
       <nav ref={ref} aria-label="Contents" data-testid="contents">
-        {/* Tighter on a phone, so they take two rows from 360px wide. */}
-        <List className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+        <List
+          className={cn(
+            'flex flex-wrap justify-center',
+            // Tighter on a phone, so they take two rows from 360px wide.
+            'gap-1.5 sm:gap-2'
+          )}>
           {chips.map((contentsEntry) => (
             <ContentsLink
               key={contentsEntry.title}

@@ -8,7 +8,8 @@ import type { ActivityHistory, Release } from '~/counts'
 import { SELECTORS } from '~/test-support/selectors'
 import { Counts, type CountsCharts, type CountsProps } from '../Counts'
 
-const { COUNTS, COMMITS_CHART, CHARTS_LOADING } = SELECTORS.PROJECTS
+const { COMMITS_CHART, CHARTS_LOADING } = SELECTORS.PROJECTS
+const { COUNTS } = SELECTORS.PROJECTS.CARD
 const { TOOLTIP } = SELECTORS
 const { PLOT, MARKER } = SELECTORS.LINE_CHART
 
@@ -103,11 +104,16 @@ describe('Counts', () => {
     // A fresh copy, with the charts' module watched for being loaded.
     vi.resetModules()
     const loadCharts = vi.fn()
-    vi.doMock('../charts/ProjectCharts', (importOriginal) => {
-      loadCharts()
-      return importOriginal()
-    })
-    onTestFinished(() => vi.doUnmock('../charts/ProjectCharts'))
+    vi.doMock(
+      '@/components/Projects/charts/ProjectCharts',
+      (importOriginal) => {
+        loadCharts()
+        return importOriginal()
+      }
+    )
+    onTestFinished(() =>
+      vi.doUnmock('@/components/Projects/charts/ProjectCharts')
+    )
     const { Counts: FreshCounts } = await import('../Counts')
     renderCounts({ chartCount: 0 }, FreshCounts)
 

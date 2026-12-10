@@ -102,8 +102,12 @@ export const ContentsBar = ({ shown }: ContentsBarProps) => {
             scrollerFadeVariants({ fadeStart: !atStart, fadeEnd: !atEnd })
           )}
           data-testid="contents-bar-scroller">
-          {/* Centered while they fit, and from the start once they don't. */}
-          <List className="mx-auto flex w-max gap-2">
+          <List
+            className={cn(
+              'flex gap-2',
+              // Centered while they fit, and from the start once they don't.
+              'mx-auto w-max'
+            )}>
             {chips.map((entry) => (
               <ContentsLink
                 key={entry.title}

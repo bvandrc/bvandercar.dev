@@ -201,7 +201,10 @@ describe('getProjectTotals', () => {
   it('leaves out downloads, and their chart, where no project has any', async () => {
     const totals = await getProjectTotals([buildProject(SITE_REPO)])
 
-    expect(totals.shown.map(({ key }) => key)).toEqual(['commits', 'prs'])
-    expect(totals).toMatchObject({ packages: [], chartCount: 2 })
+    expect(totals).toMatchObject({
+      shown: [{ key: 'commits' }, { key: 'prs' }],
+      packages: [],
+      chartCount: 2,
+    })
   })
 })

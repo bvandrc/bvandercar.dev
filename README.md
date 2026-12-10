@@ -21,7 +21,7 @@ Built on:
 | `pnpm icons` | Generate favicon.ico and the PNG icons into `public/` |
 | `pnpm fetch:content` | The three fetches below, which `dev`, `build`, `check`, and `test` run first |
 | `pnpm fetch:profile` | Fetch the profile content and screenshots from bvandrc/bvandrc |
-| `pnpm fetch:git-activity` | Fetch each project repo's commits and merged PRs in all, and its commits per day, for its counts and chart; needs `GITHUB_TOKEN` |
+| `pnpm fetch:git-activity` | Fetch each project repo's commits and merged PRs, in all and per day, and the account's across every repo, for the counts and charts; needs `GITHUB_TOKEN` |
 | `pnpm fetch:downloads` | Fetch each npm and PyPI package's downloads, in all and per day, and its releases, for its counts and chart; PyPI's need `GOOGLE_APPLICATION_CREDENTIALS` |
 | `pnpm check` | Format + lint + type check (app and Playwright) |
 | `pnpm test` | Vitest unit tests, once |
@@ -39,6 +39,8 @@ The Playwright suites run against `vite preview`, so build first (`pnpm build`) 
 ```
 .github/
   actions/
+    build-and-serve/  Composite action: build the app, start it, and wait until it responds
+    build-site/       Composite action: build the site for deploying, with the data its fetches read
     setup/            Composite action: pnpm + Node + install
     setup-playwright/ Composite action: Playwright browser cache + install
   workflows/      CI, PR-only CI, deploy, and production Lighthouse
@@ -57,13 +59,16 @@ src/
     __tests__/    Unit tests, beside the modules they cover (in every src/ folder)
   hooks/          Shared React hooks, e.g. useActiveSection.ts
   lib/            Shared non-React helpers, e.g. cn.ts and theme-colors.ts
+  test-helpers/   Helpers only the unit tests use
   styles/         Tailwind entrypoint and theme tokens
 scripts/
   fetch-profile.ts      Fetches the profile content (src/generated/profile/) and screenshots from bvandrc/bvandrc
-  fetch-git-activity.ts Fetches each project repo's commits and merged PRs (src/generated/repo-activity-totals.ts, repo-activity.ts) from GitHub
+  fetch-git-activity.ts Fetches each project repo's commits and merged PRs (src/generated/repo-activity-totals.ts, repo-activity.ts), and the account's (account-activity-totals.ts, account-activity.ts), from GitHub
+  fetch-git-activity/   Its project-repo and account fetches, and the day-by-day history both write
   fetch-downloads.ts    Fetches each package's downloads and releases (src/generated/package-download-totals.ts, package-downloads.ts) from npm, PyPI, and BigQuery
   fetch-downloads/      Its npm and PyPI fetches
   shared/               Paths and helpers the fetch scripts share
+  icons-plugin.ts       Vite plugin that bundles just the glyphs and logos the site shows
 playwright/
   e2e/            e2e tests
   a11y/           axe accessibility tests
@@ -72,6 +77,7 @@ shared/
   counts.ts       The counts' project fields and package registries, which the app and the fetch scripts share
   dates.ts        Day helpers, which the app and the fetch scripts share
   github.ts       The GitHub owner, and its profile and repo URLs, which the app and the fetch scripts share
+  screenshots.ts  Where the profile fetch writes each screenshot's thumbnails and posters, and how wide
   test-support/   Test helpers either suite can import
     selectors.ts  The data-testid registry
 tsconfig.json     App TypeScript config

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 import { SELECTORS } from '~/test-support/selectors'
 import { getChartedCounts } from '../support/charted-counts'
 
+const { LINE_CHART, TOOLTIP } = SELECTORS
 const { COMMITS_CHART } = SELECTORS.PROJECTS
 
 test.use({ hasTouch: true })
@@ -13,12 +14,12 @@ test('on a touch screen, spreading two fingers on a chart zooms it, not the page
 }) => {
   await page.goto('/')
   await getChartedCounts(page).tap()
-  const tooltip = page.getByTestId(SELECTORS.TOOLTIP)
-  const totals = tooltip.getByTestId(SELECTORS.LINE_CHART.END_LABEL)
+  const tooltip = page.getByTestId(TOOLTIP)
+  const totals = tooltip.getByTestId(LINE_CHART.END_LABEL)
   await expect(totals).toHaveCount(2)
   const box = await tooltip
     .getByTestId(COMMITS_CHART)
-    .getByTestId(SELECTORS.LINE_CHART.PLOT)
+    .getByTestId(LINE_CHART.PLOT)
     .boundingBox()
   if (!box) {
     throw new Error('The chart has no box')

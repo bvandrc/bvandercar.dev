@@ -1,3 +1,4 @@
+import { cn } from '@/lib/cn'
 import { formatCompactCount } from '@/lib/format-count'
 import type { ChartPeriod, VersionDownloads } from '~/counts'
 import {
@@ -74,8 +75,11 @@ export const VersionDownloadsChart = ({
               </span>
               <span className="flex items-center gap-1.5">
                 <span
-                  // Grows from a square end at its baseline to a rounded tip.
-                  className="h-2 min-w-0.5 rounded-r-sm bg-cyan-600"
+                  className={cn(
+                    'h-2 min-w-0.5 bg-cyan-600',
+                    // Grows from a square end at its baseline to a rounded tip.
+                    'rounded-r-sm'
+                  )}
                   // Leaves room at the tip for the figure, at its widest.
                   style={{
                     width: `calc((100% - 3.25rem) * ${bar.downloads / longest})`,
@@ -93,8 +97,13 @@ export const VersionDownloadsChart = ({
             <li
               className="col-span-3 grid min-h-5 grid-cols-subgrid items-center"
               data-testid="version-downloads-chart-row">
-              {/* Across the version and bar columns, so its words never widen the first. */}
-              <span className="col-span-2 text-ink-muted tabular-nums">
+              <span
+                className={cn(
+                  'text-ink-muted tabular-nums',
+                  // Across the version and bar columns, so its words never
+                  // widen the first.
+                  'col-span-2'
+                )}>
                 {`${formatVersionBar(restBar)} · ${formatCompactCount(restBar.downloads)}`}
               </span>
               <Share share={restBar.share} />

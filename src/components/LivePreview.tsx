@@ -176,10 +176,11 @@ export const LivePreview = ({
             }, SCROLL_DELAY_MS)
           }
         }}>
-        {/* Portrait on a narrow screen, where a phone layout fits better. */}
         <div
           className={cn(
-            'aspect-[9/16] w-full overflow-hidden rounded-md border border-border bg-black md:aspect-video',
+            'w-full overflow-hidden rounded-md border border-border bg-black',
+            // Portrait on a narrow screen, where a phone layout fits better.
+            'aspect-[9/16] md:aspect-video',
             // Capped by the small viewport height, which holds still as a
             // phone's address bar hides and shows on scroll, where `dvh`
             // would resize the frame, and re-lay out the page in it, mid-scroll.

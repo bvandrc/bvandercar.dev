@@ -4,7 +4,8 @@ import { getProjectCharts } from '@/components/Projects/charts/lib/project-chart
 import { PROJECTS } from '@/generated/profile/content/projects'
 import { SELECTORS } from '~/test-support/selectors'
 
-const { CARD, REPO_LINK, COUNTS } = SELECTORS.PROJECTS
+const { CARD } = SELECTORS.PROJECTS
+const { REPO_LINK, COUNTS } = CARD
 
 /**
  * The card of the first project whose counts, on hover, chart both its
@@ -30,7 +31,7 @@ export const getChartedCard = (page: Page) => {
   if (!project) {
     throw new Error('No project charts both its activity and its npm downloads')
   }
-  return page.getByTestId(CARD).filter({
+  return page.getByTestId(CARD.SELF).filter({
     has: page
       .getByTestId(REPO_LINK)
       .and(page.locator(`[href$="/${project.repo}"]`)),

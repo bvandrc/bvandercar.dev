@@ -99,8 +99,7 @@ const searchAll = async (search: DatedSearch, today: string) => {
 /**
  * Every result of `search` dated from `from` through `to`, ISO dates.
  *
- * Splits the dates in two wherever they hold more than search gives, and
- * fails where search keeps giving up early, rather than undercount.
+ * Fails where search keeps giving up early, rather than undercount.
  */
 const searchDated = async (
   search: DatedSearch,
@@ -112,6 +111,7 @@ const searchDated = async (
   const getPage = (page: number) => getCompletePage(search, q, page)
   // The first page says how many there are in all.
   const first = await getPage(1)
+  // Splits the dates in two wherever they hold more than search gives.
   if (first.total > SEARCH_MAX_RESULTS) {
     if (from === to) {
       throw new Error(`"${q}" finds more than search gives for one day`)
@@ -180,9 +180,6 @@ const PULL_SEARCH: DatedSearch = {
 /**
  * The account's commits on every branch of each of its public forks, which
  * commit search leaves out.
- *
- * A fork's branches hold the repo it was forked from's history too, so only
- * the account's own commits are read.
  */
 const fetchForkCommits = async (): Promise<Dated[]> => {
   const repos = await octokit.paginate(octokit.rest.repos.listForUser, {
@@ -201,6 +198,8 @@ const fetchForkCommits = async (): Promise<Dated[]> => {
       repoParams
     )
     for (const branch of branches) {
+      // A fork's branches hold the repo it was forked from's history too, so
+      // only the account's own commits are read.
       const branchCommits = await octokit.paginate(
         octokit.rest.repos.listCommits,
         { ...repoParams, sha: branch.name, author: GITHUB_OWNER }
@@ -246,7 +245,9 @@ const fetchActivity = async () => {
 /**
  * Why `totals` can't be right: any of them fewer than the live site
  * published, as the last deploy fetched them, since they can only have grown
- * since. Undefined where none is, or the live site published none.
+ * since.
+ *
+ * Undefined where none is, or the live site published none.
  */
 const findShortfall = async (totals: ActivityTotals) => {
   const published = await readPublished<ActivityTotals>(

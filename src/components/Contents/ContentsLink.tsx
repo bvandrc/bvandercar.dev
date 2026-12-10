@@ -11,6 +11,7 @@ export type ContentsEntry = {
   sectionId: string
   /**
    * Whether it keeps its chip in the reduced contents, on a narrow screen.
+   *
    * Without one there, the bar's menu, which lists every section, still links
    * to it.
    */

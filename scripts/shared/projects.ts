@@ -30,8 +30,9 @@ export const getPackageRepo = (registry: Registry, pkg: string) =>
 
 /**
  * Why `counts`, fetched for `repo`, can't be right: any of them fewer than the
- * profile's, which is older, so they can only have grown since. Undefined
- * where none is.
+ * profile's, which is older, so they can only have grown since.
+ *
+ * Undefined where none is.
  */
 export const findShortfall = (
   repo: string | undefined,

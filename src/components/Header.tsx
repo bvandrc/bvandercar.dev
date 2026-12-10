@@ -20,8 +20,13 @@ type PortraitProps = Pick<React.ComponentProps<'span'>, 'className'>
 
 /** My photo, round, in a dim black and white, so it sits back on the dark page. */
 const Portrait = ({ className }: PortraitProps) => (
-  // Behind the photo, the accent, which shows faintly through it.
-  <span className={cn('overflow-hidden rounded-full bg-accent', className)}>
+  <span
+    className={cn(
+      'overflow-hidden rounded-full',
+      // Behind the photo, the accent, which shows faintly through it.
+      'bg-accent',
+      className
+    )}>
     <img
       src={`${import.meta.env.BASE_URL}portrait.webp`}
       alt=""
@@ -48,7 +53,7 @@ type LinksProps = Pick<React.ComponentProps<'div'>, 'className'>
 /** The social links as icons alone, named by their tooltips, at the text size the row sets. */
 const Links = ({ className }: LinksProps) => (
   <div className={cn('flex items-center', className)}>
-    <SocialLinks labels="hidden" />
+    <SocialLinks showLabels={false} />
   </div>
 )
 

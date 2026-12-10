@@ -61,7 +61,8 @@ test('each contents link scrolls its section into view', async ({ page }) => {
 test('a URL naming a section or project card opens on it', async ({ page }) => {
   await page.goto('/')
   const ids = await page
-    .locator(`section[id], [data-testid="${PROJECTS.CARD}"]`)
+    .locator('section[id]')
+    .or(page.getByTestId(PROJECTS.CARD.SELF))
     .evaluateAll((targets) => targets.map(({ id }) => id))
   // Every section, every group in one, and every card.
   expect(ids.length).toBeGreaterThan(1)

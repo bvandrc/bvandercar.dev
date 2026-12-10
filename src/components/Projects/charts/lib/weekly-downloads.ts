@@ -21,7 +21,7 @@ export const getDownloadWeekEnds = ({ firstDay, lastDay }: DownloadHistory) =>
   )
 
 /** The history's downloads in each of its weeks. */
-export const getDownloadWeeks = (history: DownloadHistory) =>
+const getDownloadWeeks = (history: DownloadHistory) =>
   sumWeeks(history.firstDay, history.daily, getDownloadWeekEnds(history))
 
 /**

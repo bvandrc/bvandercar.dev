@@ -17,10 +17,10 @@ describe('Icon', () => {
   it('draws the glyph inline, so it takes the text color around it', () => {
     render(<Icon name="chevron-right" data-testid={ICON_TEST_ID} />)
     const svg = screen.getByTestId(ICON_TEST_ID)
-    expect(svg.tagName.toLowerCase()).toBe('svg')
+    expect(svg).toMatchObject({
+      tagName: 'svg',
+      innerHTML: '<path stroke="currentColor" d="m9 18l6-6l-6-6"></path>',
+    })
     expect(svg.getAttribute('viewBox')).toBe('0 0 24 24')
-    expect(svg.innerHTML).toBe(
-      '<path stroke="currentColor" d="m9 18l6-6l-6-6"></path>'
-    )
   })
 })

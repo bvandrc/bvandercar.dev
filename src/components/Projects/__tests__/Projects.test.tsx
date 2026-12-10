@@ -9,14 +9,16 @@ import { SELECTORS } from '~/test-support/selectors'
 import { Projects } from '../Projects'
 
 const { TOGGLE } = SELECTORS.LIVE_PREVIEW
-const { CARD, COUNTS } = SELECTORS.PROJECTS
+const { CARD } = SELECTORS.PROJECTS
 
 // The first card, whose counts the URL names.
 const TARGET_ID = getAnchorId(PROJECTS[0].projects[0].name)
 
 /** The card with the id `id`. */
 const getCardById = (id: string) => {
-  const card = screen.getAllByTestId(CARD).find((element) => element.id === id)
+  const card = screen
+    .getAllByTestId(CARD.SELF)
+    .find((element) => element.id === id)
   if (!card) {
     throw new Error(`No card has the id ${id}`)
   }
@@ -59,7 +61,7 @@ describe('Projects', () => {
       await waitFor(() =>
         expect(
           within(getCardById(TARGET_ID))
-            .getByTestId(COUNTS)
+            .getByTestId(CARD.COUNTS)
             .getAttribute('aria-describedby')
         ).toBe(screen.getByRole('tooltip').id)
       )
@@ -69,9 +71,8 @@ describe('Projects', () => {
 
     it("opens none where its `#` doesn't ask for its charts", () => {
       const QUERIES = [
-        // The card alone.
-        '',
-        'show_charts=false',
+        '', // The card alone.
+        'show_charts=false', // Asking for them not to open.
       ]
       for (const query of QUERIES) {
         const URL_TARGET = {
