@@ -44,14 +44,10 @@ describe('useScrollEdges', () => {
     })
 
     const CASES = [
-      // Partway along.
-      [100, { atStart: false, atEnd: false }],
-      // All the way: 500px of content less the 300px shown.
-      [200, { atStart: false, atEnd: true }],
-      // Short of the end by under a px, as on a zoomed page.
-      [199.5, { atStart: false, atEnd: true }],
-      // Short of the start by under a px, the same way.
-      [0.5, { atStart: true, atEnd: false }],
+      [100, { atStart: false, atEnd: false }], // Partway along.
+      [200, { atStart: false, atEnd: true }], // All the way: 500px of content less the 300px shown.
+      [199.5, { atStart: false, atEnd: true }], // Short of the end by under a px, as on a zoomed page.
+      [0.5, { atStart: true, atEnd: false }], // Short of the start by under a px, the same way.
     ] as const
     for (const [scrollLeft, edges] of CASES) {
       layout.scrollLeft = scrollLeft

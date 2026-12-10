@@ -73,12 +73,9 @@ describe('getLastDaysSpan', () => {
 
   it('is undefined for all of it: for no days, or more than it spans', () => {
     for (const days of [
-      // No days.
-      undefined,
-      // Exactly what it spans: Jan 1 to Jun 30 is 180 days.
-      180,
-      // More than it spans.
-      365,
+      undefined, // No days.
+      180, // Exactly what it spans: Jan 1 to Jun 30 is 180 days.
+      365, // More than it spans.
     ]) {
       expect(getLastDaysSpan(FULL, days), String(days)).toBeUndefined()
     }

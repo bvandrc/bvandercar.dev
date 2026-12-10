@@ -40,10 +40,8 @@ describe('scrollToUrlTarget', () => {
 
   it('lands anything else at its top: a target not asking, or one with no card title, like a section', () => {
     const CASES = [
-      // A card's, not asking for its charts.
-      { query: '', hasTitle: true },
-      // Asking for charts, with no card title to center.
-      { query: 'show_charts=true', hasTitle: false },
+      { query: '', hasTitle: true }, // A card's, not asking for its charts.
+      { query: 'show_charts=true', hasTitle: false }, // Asking for charts, with no card title to center.
     ]
     for (const { query, hasTitle } of CASES) {
       const card = createTarget(CARD_ID)

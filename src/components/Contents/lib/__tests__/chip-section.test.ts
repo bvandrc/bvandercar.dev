@@ -26,10 +26,8 @@ describe('getChipSectionId', () => {
 
   it('gives a section without one the nearest chip above it', () => {
     const CASES = [
-      // Under the first chip.
-      ['under-first', 'first'],
-      // Not the first chip, above the one before it.
-      ['under-second', 'second'],
+      ['under-first', 'first'], // Under the first chip.
+      ['under-second', 'second'], // Not the first chip, above the one before it.
     ]
     for (const [sectionId, chipSectionId] of CASES) {
       expect(getChipSectionId(ENTRIES, CHIPS, sectionId), sectionId).toBe(

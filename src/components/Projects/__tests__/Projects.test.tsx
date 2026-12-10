@@ -71,10 +71,8 @@ describe('Projects', () => {
 
     it("opens none where its `#` doesn't ask for its charts", () => {
       const QUERIES = [
-        // The card alone.
-        '',
-        // Asking for them not to open.
-        'show_charts=false',
+        '', // The card alone.
+        'show_charts=false', // Asking for them not to open.
       ]
       for (const query of QUERIES) {
         const URL_TARGET = {

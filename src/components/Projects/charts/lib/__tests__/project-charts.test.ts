@@ -226,10 +226,8 @@ describe('getProjectCharts', () => {
 
   it('charts nothing from a single day, or from no history at all', () => {
     const CASES = [
-      // A repo with a single day's history, and no package.
-      [NEW_REPO, undefined],
-      // A repo and package with no history fetched.
-      ['unfetched-repo', buildNpmPackage('unfetched-package')],
+      [NEW_REPO, undefined], // A repo with a single day's history, and no package.
+      ['unfetched-repo', buildNpmPackage('unfetched-package')], // A repo and package with no history fetched.
     ] as const
     for (const [repo, pkg] of CASES) {
       expect(getProjectCharts(repo, pkg), repo).toBeUndefined()

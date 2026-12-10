@@ -40,12 +40,9 @@ describe('Card', () => {
     renderCard(onSurfaceClick)
 
     for (const testId of [
-      // A link.
-      LINK,
-      // Inside a link, which still takes the click.
-      LINK_TEXT,
-      // A button.
-      BUTTON,
+      LINK, // A link.
+      LINK_TEXT, // Inside a link, which still takes the click.
+      BUTTON, // A button.
     ]) {
       await user.click(screen.getByTestId(testId))
       expect(onSurfaceClick, testId).not.toHaveBeenCalled()

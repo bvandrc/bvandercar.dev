@@ -174,12 +174,9 @@ describe('getTotalCharts', () => {
 
   it('charts nothing across under two weeks, or from no history at all', () => {
     const CASES = [
-      // 11 days.
-      [[LATER_REPO], []],
-      // No projects at all.
-      [[], []],
-      // A repo and package with no history fetched.
-      [['unfetched-repo'], [{ registry: 'npm', name: 'unfetched-package' }]],
+      [[LATER_REPO], []], // 11 days.
+      [[], []], // No projects at all.
+      [['unfetched-repo'], [{ registry: 'npm', name: 'unfetched-package' }]], // A repo and package with no history fetched.
     ] satisfies [string[], ProjectPackage[]][]
     for (const [repos, packages] of CASES) {
       expect(getTotalCharts(repos, packages), repos.join()).toBeUndefined()

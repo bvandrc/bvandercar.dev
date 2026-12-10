@@ -33,14 +33,10 @@ const pickScrolled = (scrolled: number, atBottom = false) =>
 describe('pickActiveSection', () => {
   it('picks the last section whose top is within the slack of its landing spot', () => {
     const CASES = [
-      // Its top right at 120px.
-      [80, 'first'],
-      // Well into the first, the second's top still short of 120px.
-      [400, 'first'],
-      // The next one's top just past it.
-      [521, 'second'],
-      // The last's top past it too, the second's scrolled off the top.
-      [700, 'last'],
+      [80, 'first'], // Its top right at 120px.
+      [400, 'first'], // Well into the first, the second's top still short of 120px.
+      [521, 'second'], // The next one's top just past it.
+      [700, 'last'], // The last's top past it too, the second's scrolled off the top.
     ] as const
     for (const [scrolled, expected] of CASES) {
       expect(pickScrolled(scrolled), String(scrolled)).toBe(expected)

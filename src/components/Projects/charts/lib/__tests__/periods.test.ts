@@ -25,10 +25,8 @@ describe('getPeriodEnds', () => {
 
   it('reads out each week across 50 days or more, or without a span', () => {
     const SPANS = [
-      // 50 days, the shortest that does.
-      { start: '2026-02-01', end: '2026-03-23' },
-      // No span: the chart's full view.
-      undefined,
+      { start: '2026-02-01', end: '2026-03-23' }, // 50 days, the shortest that does.
+      undefined, // No span: the chart's full view.
     ]
     for (const span of SPANS) {
       expect(getPeriodEnds(WEEK_ENDS, DAYS, span), JSON.stringify(span)).toBe(
@@ -43,14 +41,10 @@ describe('getPeriodAt', () => {
 
   it('finds the period a time falls in, the first or last past either end', () => {
     const CASES = [
-      // Before the first, which takes it.
-      ['2026-02-01', 0],
-      // A period's last day, through its end.
-      ['2026-03-08T23:00:00Z', 0],
-      // The next period's first day.
-      ['2026-03-09', 1],
-      // Past the last, which takes it.
-      ['2026-04-01', 2],
+      ['2026-02-01', 0], // Before the first, which takes it.
+      ['2026-03-08T23:00:00Z', 0], // A period's last day, through its end.
+      ['2026-03-09', 1], // The next period's first day.
+      ['2026-04-01', 2], // Past the last, which takes it.
     ] as const
     for (const [day, expected] of CASES) {
       expect(getPeriodAt(WEEK_ENDS, Date.parse(day), END), day).toBe(expected)
