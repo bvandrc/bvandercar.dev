@@ -43,25 +43,6 @@ const SCROLL_DELAY_MS = 50
 // glow too.
 const POSTER_ROUNDING = 'rounded-[calc(var(--radius-md)-1px)]'
 
-// The toggle's and its label's classes, with a poster shown or without.
-const POSTER_LAYOUT_CLASSES = {
-  NONE: { TOGGLE: '', LABEL: '' },
-  POSTER: {
-    // Below sm, a poster fills the toggle, with its label over the bottom
-    // edge.
-    TOGGLE: 'max-sm:block max-sm:p-0',
-    LABEL: cn(
-      // Over the poster's bottom edge.
-      'max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:flex max-sm:pb-1.5',
-      // A shadow, for where the busier screenshots show through the fade.
-      'max-sm:text-shadow-md max-sm:text-shadow-black/80'
-    ),
-  },
-} as const satisfies Record<
-  'NONE' | 'POSTER',
-  Record<'TOGGLE' | 'LABEL', string>
->
-
 /**
  * A live page in an iframe, collapsed behind a toggle until asked for.
  *
@@ -97,7 +78,6 @@ export const LivePreview = ({
   const scrollTimer = useTimer()
   // Only while closed: once open, the page itself takes the screenshot's place.
   const shownPoster = open ? undefined : poster
-  const posterLayout = POSTER_LAYOUT_CLASSES[shownPoster ? 'POSTER' : 'NONE']
   useEffect(() => {
     if (!open) {
       // Closed before the scroll ran: don't scroll to a preview going away.
@@ -121,7 +101,9 @@ export const LivePreview = ({
           // opens it is hovered, so the two read as one control.
           'transition-colors preview-hover:border-accent preview-hover:text-accent',
           'data-[pulse=true]:glow-pulse',
-          posterLayout.TOGGLE
+          // Below sm, a poster fills the toggle, with its label over the
+          // bottom edge.
+          shownPoster && 'max-sm:block max-sm:p-0'
         )}
         data-pulse={pulse}
         data-testid="live-preview-toggle">
@@ -160,7 +142,11 @@ export const LivePreview = ({
         <span
           className={cn(
             'inline-flex items-center justify-center gap-2',
-            posterLayout.LABEL
+            // Over the poster's bottom edge.
+            shownPoster &&
+              'max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:flex max-sm:pb-1.5',
+            // A shadow, for where the busier screenshots show through the fade.
+            shownPoster && 'max-sm:text-shadow-md max-sm:text-shadow-black/80'
           )}>
           <Icon
             name="chevron-right"
