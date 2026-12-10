@@ -1,10 +1,8 @@
-import { keyBy, mapValues } from 'es-toolkit'
+import { objectFromEntries } from 'ts-extras'
 
-import { COUNT_KINDS, type CountKey } from '@/generated/profile/content/counts'
-import type { GlyphName } from '@/lib/icons'
+import { COUNT_KINDS } from '@/generated/profile/content/counts'
 
 /** The glyph each count is shown with, by its key, the same as the profile badge's. */
-export const COUNT_ICONS = mapValues(
-  keyBy(COUNT_KINDS, ({ key }) => key),
-  ({ icon }) => icon
-) satisfies Record<CountKey, GlyphName>
+export const COUNT_ICONS = objectFromEntries(
+  COUNT_KINDS.map(({ key, icon }) => [key, icon])
+)
