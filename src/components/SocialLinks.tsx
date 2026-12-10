@@ -16,15 +16,15 @@ const EMAIL_HREF = buildMailtoHref({
 })
 
 type SocialLinkProps = Pick<LinkProps, 'href' | 'tone' | 'newTab'> & {
-  /** Whether its label shows beside its logo, which it does unless hidden */
-  labels?: 'shown' | 'hidden'
+  /** Whether its label shows beside its logo, which it does unless false */
+  showLabels?: boolean
   /** The tooltip, naming where the link goes. */
   tooltip: TooltipProps['content']
   /** The site's logo, shown before the text at its size, in the link's own color. */
   icon: UiIconName
   /** Adjusts the logo's drawing, as for one that would otherwise look off beside the others. */
   iconClassName?: IconProps['className']
-  /** The link's text, or, hidden, its accessible name alone */
+  /** The link's text, or, not shown, its accessible name alone */
   label: string
 }
 
@@ -33,7 +33,7 @@ const SocialLink = ({
   tooltip,
   icon,
   iconClassName,
-  labels = 'shown',
+  showLabels = true,
   label,
   ...linkProps
 }: SocialLinkProps) => (
@@ -41,28 +41,28 @@ const SocialLink = ({
     <Link
       {...linkProps}
       // Hidden, the label still names the link to a screen reader.
-      aria-label={labels === 'hidden' ? label : undefined}
+      aria-label={showLabels ? undefined : label}
       className="inline-flex items-center gap-2">
       <Icon name={icon} className={iconClassName} />
-      {labels === 'shown' && <span>{label}</span>}
+      {showLabels && <span>{label}</span>}
     </Link>
   </Tooltip>
 )
 
-type SocialLinksProps = Pick<SocialLinkProps, 'tone' | 'labels'>
+type SocialLinksProps = Pick<SocialLinkProps, 'tone' | 'showLabels'>
 
 /**
  * Links to my GitHub and LinkedIn profiles and my email, laid out by the row they're placed in.
  *
- * `labels: 'hidden'` shows their icons alone, named by their tooltips, at the size of the text
- * around them.
+ * `showLabels: false` shows their icons alone, at the size of the text around
+ * them, their labels naming them to screen readers only.
  */
-export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
+export const SocialLinks = ({ tone, showLabels }: SocialLinksProps) => (
   <>
     <SocialLink
       href={GITHUB_PROFILE_URL}
       tone={tone}
-      labels={labels}
+      showLabels={showLabels}
       newTab
       tooltip="GitHub Profile"
       icon="simple-icons:github"
@@ -71,7 +71,7 @@ export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
     <SocialLink
       href="https://www.linkedin.com/in/blake-vandercar"
       tone={tone}
-      labels={labels}
+      showLabels={showLabels}
       newTab
       tooltip="LinkedIn Profile"
       icon="simple-icons:linkedin"
@@ -80,7 +80,7 @@ export const SocialLinks = ({ tone, labels }: SocialLinksProps) => (
     <SocialLink
       href={EMAIL_HREF}
       tone={tone}
-      labels={labels}
+      showLabels={showLabels}
       tooltip="Email Me"
       icon="mail"
       iconClassName={cn(

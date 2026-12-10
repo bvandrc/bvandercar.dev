@@ -53,7 +53,7 @@ type LinksProps = Pick<React.ComponentProps<'div'>, 'className'>
 /** The social links as icons alone, named by their tooltips, at the text size the row sets. */
 const Links = ({ className }: LinksProps) => (
   <div className={cn('flex items-center', className)}>
-    <SocialLinks labels="hidden" />
+    <SocialLinks showLabels={false} />
   </div>
 )
 
