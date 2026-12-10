@@ -98,7 +98,7 @@ export type CountsProps = Pick<TooltipProps, 'open' | 'onOpenChange'> &
     getCharts: (charts: LazyCharts) => CountsCharts | undefined
     /** Sits in a link, whose keyboard focus opens the tooltip, and which a mouse click follows */
     inLink?: boolean
-    className?: React.ComponentProps<'span'>['className']
+    className?: string
     'data-testid': string
     /** Words beside the glyphs, which open the tooltip too */
     children?: React.ReactNode
