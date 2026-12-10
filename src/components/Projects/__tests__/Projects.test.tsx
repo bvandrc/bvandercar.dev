@@ -50,6 +50,20 @@ describe('Projects', () => {
     expect(new Set(getPulses())).toEqual(new Set(['true']))
   })
 
+  it('leaves out a project marked as not shown on the site', () => {
+    const hidden = PROJECTS.flatMap(({ projects }) => projects).filter(
+      ({ shownOnSite }) => shownOnSite === false
+    )
+    // At least one, or leaving them out would prove nothing.
+    expect(hidden.length).toBeGreaterThan(0)
+    renderWithProviders(<Projects urlTarget={undefined} />)
+
+    const cardIds = screen.getAllByTestId(CARD.SELF).map(({ id }) => id)
+    for (const { name } of hidden) {
+      expect(cardIds).not.toContain(getAnchorId(name))
+    }
+  })
+
   describe("opening a card's counts from the URL", () => {
     it('opens the tooltip of the card the page landed on, where its `#` asks for its charts', async () => {
       const URL_TARGET = {

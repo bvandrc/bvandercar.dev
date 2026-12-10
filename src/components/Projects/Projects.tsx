@@ -3,7 +3,10 @@ import type { UrlHashTarget } from '@bvandrc/react-toolkit'
 
 import { List } from '@/components/primitives/List'
 import { Section, SubSection } from '@/components/Section'
-import type { ProjectSection } from '@/generated/profile/content/projects'
+import type {
+  Project,
+  ProjectSection,
+} from '@/generated/profile/content/projects'
 import { PROJECTS } from '@/generated/profile/content/projects'
 import { SECTIONS } from '@/generated/profile/content/sections'
 import { getAnchorId } from '@/lib/anchor-id'
@@ -21,8 +24,12 @@ const GRID_CLASSES = {
 } satisfies Record<GridLayout, string>
 
 /** How a group's cards are laid out: full width where any has a live preview. */
-const getGridLayout = ({ projects }: ProjectSection): GridLayout =>
+const getGridLayout = (projects: Project[]): GridLayout =>
   projects.some(({ embed }) => embed) ? 'PREVIEW' : 'PAIRS'
+
+/** A group's projects that get a card here: all but those marked `shownOnSite: false`, like this site's own. */
+const getShownProjects = ({ projects }: ProjectSection) =>
+  projects.filter(({ shownOnSite }) => shownOnSite !== false)
 
 type ProjectsProps = {
   /** What the URL's `#` named, once the page has landed on it, whose card opens its counts' charts where it asks. */
@@ -40,7 +47,11 @@ export const Projects = ({ urlTarget }: ProjectsProps) => {
       title={SECTIONS.PROJECTS.title}
       data-testid="projects">
       {PROJECTS.map((group) => {
-        const layout = getGridLayout(group)
+        const projects = getShownProjects(group)
+        if (projects.length === 0) {
+          return null
+        }
+        const layout = getGridLayout(projects)
         return (
           <SubSection
             key={group.title}
@@ -59,7 +70,7 @@ export const Projects = ({ urlTarget }: ProjectsProps) => {
               </p>
             )}
             <List className={GRID_CLASSES[layout]}>
-              {group.projects.map((project) => (
+              {projects.map((project) => (
                 <li key={project.repo}>
                   <ProjectCard
                     project={project}
