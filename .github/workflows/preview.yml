@@ -35,7 +35,7 @@ jobs:
       (github.event.action != 'labeled' || github.event.label.name == 'refresh-data')
     environment:
       name: preview
-      url: ${{ steps.upload.outputs.url }}
+      url: ${{ steps.upload.outputs.preview-url }}
 
     steps:
       - name: Checkout repo
@@ -55,20 +55,22 @@ jobs:
 
       - name: Upload preview
         id: upload
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: pnpm
+          command: preview --name pr-${{ github.event.pull_request.number }}
+
+      # Cloudflare only returns a preview URL once a deploy has applied
+      # `preview_urls: true` to the Worker, and the account has a
+      # workers.dev subdomain.
+      - name: Check the preview URL
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.upload.outputs.preview-url }}
         run: |
-          pnpm exec wrangler preview --name "pr-$PR_NUMBER"
-          url=$(jq -r 'select(.type == "preview") | .preview_urls[]? | select(test("\\.workers\\.dev"))' "$WRANGLER_OUTPUT_FILE_PATH" | head -1)
-          # Cloudflare only returns a preview URL once a deploy has applied
-          # `preview_urls: true` to the Worker, and the account has a
-          # workers.dev subdomain.
-          if [ -z "$url" ]; then
+          if [ -z "$URL" ]; then
             echo "::error::No preview URL returned. Check that the account has a workers.dev subdomain and that a deploy has applied preview_urls: true."
             exit 1
           fi
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "**Preview:** $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Preview:** $URL" >> "$GITHUB_STEP_SUMMARY"
