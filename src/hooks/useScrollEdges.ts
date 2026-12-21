@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createListeners } from '@bvandrc/react-toolkit'
 
 /**
  * Whether an element's sideways scroll is at its start, and at its end: both
@@ -23,7 +24,8 @@ export const useScrollEdges = (ref: React.RefObject<HTMLElement | null>) => {
     }
 
     update()
-    element.addEventListener('scroll', update, { passive: true })
+    const { listen, abort } = createListeners(element, { passive: true })
+    listen('scroll', update)
     const observer = new ResizeObserver(update)
     observer.observe(element)
     // Its content, which changes the scroll's width without changing its own.
@@ -31,7 +33,7 @@ export const useScrollEdges = (ref: React.RefObject<HTMLElement | null>) => {
       observer.observe(child)
     }
     return () => {
-      element.removeEventListener('scroll', update)
+      abort()
       observer.disconnect()
     }
   }, [ref])
