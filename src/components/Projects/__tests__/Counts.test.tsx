@@ -1,3 +1,4 @@
+import { createListeners } from '@bvandrc/react-toolkit'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
@@ -80,8 +81,9 @@ const recordClicks = () => {
   // On the document, so React's handlers have had their say first.
   const recordClick = (event: MouseEvent) =>
     unhandled.push(!event.defaultPrevented)
-  document.addEventListener('click', recordClick)
-  onTestFinished(() => document.removeEventListener('click', recordClick))
+  const { listen, abort } = createListeners(document)
+  listen('click', recordClick)
+  onTestFinished(abort)
   return unhandled
 }
 
