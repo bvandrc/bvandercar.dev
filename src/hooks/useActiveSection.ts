@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createListeners } from '@bvandrc/react-toolkit'
 
 import {
   pickActiveSection,
@@ -56,11 +57,11 @@ export const useActiveSection = (ids: readonly string[], slack: number) => {
     }
 
     scheduleUpdate()
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate)
+    const { listen, abort } = createListeners(window, { passive: true })
+    listen('scroll', scheduleUpdate)
+    listen('resize', scheduleUpdate)
     return () => {
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
+      abort()
       if (frame !== undefined) {
         cancelAnimationFrame(frame)
       }
